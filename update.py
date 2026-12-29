@@ -73,6 +73,8 @@ def main():
             dead += 1
         out.append(item)
     out.sort(key=lambda x: -(x["stars"] or 0))
+    if dead > len(out) // 2:
+        print("ABORT: 多数验活失败（疑似限流），保留上一版数据不覆盖"); return
     data = {"generated": today, "total": len(out), "alive": len(out)-dead, "skills": out}
     (ROOT/"skills.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",",":")), encoding="utf-8")
     rows = "\n".join(
@@ -112,12 +114,35 @@ def main():
 |---|---|---|
 | 中文自签活源<br>SideStore/AltStore 软件源，每天验活 | 本地无审核 AI 指南<br>八章全球模型，每周更新 | 中文技能活源（本仓）<br>找技能、装技能、避坑 |
 
-## 📮 投稿
+## 🌠 技能许愿池\n想要什么技能？[点这里许愿](https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml)，我们帮你找或收录平替。\n\n## 📮 投稿
 发现好技能？开 Issue 附仓库链接+一句话说明，验活通过就收录。失效的技能连续 3 天验活不过自动下架。
 """
     (ROOT/"README.md").write_text(readme, encoding="utf-8")
     (ROOT/"daily").mkdir(exist_ok=True)
     (ROOT/"daily"/f"{today}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 每日情报日报（可直接复制发 X）
+    new_today = [x for x in out if x["cat"] == "自动发现"][-5:]
+    lines = [f"# ⚡ Muse 中文技能日报 · {today}", "",
+             f"收录 {len(out)} 个技能 · 今日存活 {len(out)-dead}/{len(out)}", "",
+             "## 🆕 最新收录"]
+    lines += [f"- **{x['name']}** ⭐{x['stars']:,} — {x['zh'].replace('自动发现收录：','')} {x['url']}" if x['stars'] else f"- **{x['name']}** — {x['zh']}" for x in new_today]
+    lines += ["", "## 🏆 星数前五"]
+    lines += [f"{i+1}. **{x['name']}** ⭐{x['stars']:,}" for i,x in enumerate(out[:5]) if x['stars']]
+    lines += ["", "👉 活目录 https://hooerlab.github.io/muse-zh-hub/", "",
+              "## 📋 X 推广文案（复制即发）", "```",
+              f"⚡ Muse 中文技能日报 {today}",
+              f"已收录 {len(out)} 个技能，今日存活 {len(out)-dead}/{len(out)}，新技能自动发现中。",
+              "找技能，先来中文第一家 👉 https://hooerlab.github.io/muse-zh-hub/", "```"]
+    (ROOT/"daily"/f"{today}.md").write_text("\n".join(lines), encoding="utf-8")
+    # 周榜（周日生成，也可手动跑）
+    import datetime as _dt
+    if _dt.date.today().weekday() == 6 or os.environ.get("FORCE_WEEKLY"):
+        wk = _dt.date.today().strftime("%Y-W%V")
+        wl = [f"# 🏆 Muse 中文技能周榜 · {wk}", "", f"收录 {len(out)} · 存活 {len(out)-dead}", "", "## 星数 TOP 10"]
+        wl += [f"{i+1}. **{x['name']}** ⭐{x['stars']:,} · {x['cat']} · {x['verdict']}" for i,x in enumerate(out[:10]) if x['stars']]
+        wl += ["", "👉 https://hooerlab.github.io/muse-zh-hub/"]
+        (ROOT/"weekly").mkdir(exist_ok=True)
+        (ROOT/"weekly"/f"{wk}.md").write_text("\n".join(wl), encoding="utf-8")
     print(today, len(out), "alive", len(out)-dead)
 if __name__ == "__main__":
     main()

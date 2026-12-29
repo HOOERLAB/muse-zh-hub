@@ -142,5 +142,45 @@
   "zh": "自动发现收录：Hand your SaaS growth chores to an agent: new-term radar, ke",
   "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/Pluviobyte/saas-growth-agents"
+ },
+ {
+  "repo": "sonlovinbot-team/Muse-animated-short-film",
+  "name": "Muse-animated-short-film",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Skill làm phim hoạt hình ngắn trên Muse AI — từ ý tưởng đến ",
+  "verdict": "收录",
+  "install": "审查并装这个技能：https://github.com/sonlovinbot-team/Muse-animated-short-film"
+ },
+ {
+  "repo": "x-half/voice-clone-tts",
+  "name": "voice-clone-tts",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Muse skill: clone a voice from one short reference clip (Vox",
+  "verdict": "收录",
+  "install": "审查并装这个技能：https://github.com/x-half/voice-clone-tts"
+ },
+ {
+  "repo": "unbrowse-ai/unbrowse",
+  "name": "unbrowse",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Give your AI agent direct access to the entire internet. Sea",
+  "verdict": "收录",
+  "install": "审查并装这个技能：https://github.com/unbrowse-ai/unbrowse"
+ },
+ {
+  "repo": "lucaisgrowing/muse-switcher",
+  "name": "muse-switcher",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Ultra-light native desktop client (macOS & Windows) for Meta",
+  "verdict": "收录",
+  "install": "审查并装这个技能：https://github.com/lucaisgrowing/muse-switcher"
+ },
+ {
+  "repo": "microsoft/SkillOpt",
+  "name": "SkillOpt",
+  "cat": "自动发现",
+  "zh": "自动发现收录：SkillOpt is a text-space optimizer that trains reusable natu",
+  "verdict": "收录",
+  "install": "审查并装这个技能：https://github.com/microsoft/SkillOpt"
  }
 ]

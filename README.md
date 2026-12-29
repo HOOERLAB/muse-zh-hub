@@ -49,5 +49,8 @@
 |---|---|---|
 | 中文自签活源<br>SideStore/AltStore 软件源，每天验活 | 本地无审核 AI 指南<br>八章全球模型，每周更新 | 中文技能活源（本仓）<br>找技能、装技能、避坑 |
 
+## 🌠 技能许愿池
+想要什么技能？[点这里许愿](https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml)，我们帮你找或收录平替。
+
 ## 📮 投稿
 发现好技能？开 Issue 附仓库链接+一句话说明，验活通过就收录。失效的技能连续 3 天验活不过自动下架。

@@ -1,0 +1,18 @@
+name: 🌠 技能许愿
+description: 想要什么 Muse / Agent 技能？许愿，我们帮你找或收录平替
+title: "[许愿] "
+labels: ["wish"]
+body:
+  - type: textarea
+    id: wish
+    attributes:
+      label: 你想要什么技能？
+      description: 一句话说清想让 Muse 帮你做什么，越具体越好
+      placeholder: 例如：自动把小红书评论整理成选题的技能
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 有参考链接吗？（可选）
+      placeholder: https://github.com/...
