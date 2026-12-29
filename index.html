@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⚡ Muse 中文技能活源 · muse-zh-hub — 每天验活的 Muse 中文技能源</title>
+<meta name="description" content="每天验活的 Muse 中文技能源：找技能、装技能、避坑，一站搞定。中文说明、星数、最近更新、一键复制安装指令。">
+<meta property="og:title" content="⚡ Muse 中文技能活源">
+<meta property="og:description" content="每天验活 · 中文说明 · 一键复制安装指令">
+<style>
+:root{--bg:#0d0a14;--card:#1a1426;--line:#2e2445;--txt:#f2eefc;--mut:#a79bc4;--acc:#8b5cf6;--gold:#f5c542}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:28px;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{font-size:20px;color:var(--gold)}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cats button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.cats button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.card h3{margin:0 0 6px;font-size:18px}.card h3 a{color:var(--txt);text-decoration:none}
+.meta{color:var(--mut);font-size:13px}.zh{margin:8px 0;line-height:1.6}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
+.rec{color:#4ade80}.ref{color:#60a5fa}.warn{color:#fbbf24}
+.copy{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;font-size:14px}
+footer{color:var(--mut);font-size:13px;margin-top:30px;line-height:1.8}
+footer a{color:var(--acc)}
+</style></head><body><div class="wrap">
+<h1>⚡ Muse 中文技能活源</h1>
+<p class="sub">每天验活 · 中文说明 · 一键复制安装指令。中文用户找 Muse 技能的第一站。</p>
+<div class="stats" id="stats"></div>
+<input id="q" placeholder="搜索技能：视频 / 赚钱 / 搜索 / 编程…">
+<div class="cats" id="cats"></div>
+<div id="list"></div>
+<footer>
+避坑：邀请码导流型合集、接管网页会话型工具（封号风险）、卖账号卖额度——别碰。<br>
+HOOERLAB 三件套：<a href="https://hooerlab.github.io/zemo-lab/">zemo-lab 中文自签活源</a> ·
+<a href="https://hooerlab.github.io/local-ai-guide/">local-ai-guide 本地AI指南</a> ·
+<a href="https://github.com/HOOERLAB/muse-zh-hub">GitHub 仓库</a>
+</footer></div>
+<script>
+let DATA=null,cat="全部";
+const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn":"ref";
+fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;render()});
+function render(){
+  const s=DATA.skills;
+  document.getElementById("stats").innerHTML=
+    `<div class="stat"><b>${DATA.total}</b> 收录技能</div><div class="stat"><b>${DATA.alive}</b> 今日存活</div><div class="stat"><b>${DATA.generated}</b> 验活日期</div>`;
+  const cats=["全部",...new Set(s.map(x=>x.cat))];
+  document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(!q||(x.name+x.zh+x.cat).toLowerCase().includes(q)));
+  document.getElementById("list").innerHTML=list.map(x=>`
+   <div class="card"><h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>
+   <div class="meta"><span class="tag">${x.cat}</span><span class="tag ${vc(x.verdict)}">${x.verdict}</span>
+   ${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · 更新 ${x.updated||"-"}</div>
+   <p class="zh">${x.zh}</p>
+   <button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓'" data-t="${x.install.replace(/"/g,"&quot;")}">复制安装指令</button></div>`).join("")
+   ||"<p class='sub'>没找到，换个词试试。</p>";
+}
+document.getElementById("q").addEventListener("input",render);
+</script></body></html>

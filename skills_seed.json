@@ -1,0 +1,11 @@
+[
+ {"repo":"masonmosen/muse-video-prompt-skill","name":"Muse Video Prompt","cat":"视频","zh":"Muse内置视频六段式提示词+长片拼接+抽帧验收，阿澈实测装机","verdict":"推荐","install":"把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill"},
+ {"repo":"Frio99/muse-ugc-skills","name":"Muse UGC Skills","cat":"赚钱","zh":"AI UGC带货口播全流程：脚本到成片，海外一条50-200美元的活","verdict":"推荐","install":"装这个技能：https://github.com/Frio99/muse-ugc-skills"},
+ {"repo":"apimodels/muse-video-prompts","name":"Muse Video Prompts","cat":"视频","zh":"204条X上爆款Muse视频提示词合集，标注原作者","verdict":"参考","install":"打开这个仓库挑一条提示词改成我的题材：https://github.com/apimodels/muse-video-prompts"},
+ {"repo":"Panniantong/Agent-Reach","name":"Agent-Reach","cat":"搜索","zh":"给Agent装眼睛：读X/Reddit/YouTube/小红书，13万星","verdict":"推荐","install":"装这个工具让我能读X和小红书：https://github.com/Panniantong/Agent-Reach"},
+ {"repo":"Jonnyhlkw/muse-xkit","name":"muse-xkit","cat":"搜索","zh":"免登录免Key读X推文和评论，5种语言搜索","verdict":"推荐","install":"装这个X阅读工具：https://github.com/Jonnyhlkw/muse-xkit"},
+ {"repo":"shuo4476-ship-it/muse-active-learning","name":"Muse主动学习","cat":"进化","zh":"遇到不会的活先去GitHub学，点头后再装，沉淀为技能","verdict":"推荐","install":"装这个主动学习技能：https://github.com/shuo4476-ship-it/muse-active-learning"},
+ {"repo":"obra/superpowers","name":"Superpowers","cat":"编程","zh":"34万星Agent技能框架：需求分析/TDD/审查流程写代码","verdict":"推荐","install":"按这个框架的方法论帮我写代码：https://github.com/obra/superpowers"},
+ {"repo":"D4Vinci/Scrapling","name":"Scrapling","cat":"搜索","zh":"11万星爬取框架，动态页转干净Markdown，带MCP","verdict":"参考","install":"用这个框架帮我抓这个网页：https://github.com/D4Vinci/Scrapling"},
+ {"repo":"aicodedecode/awesome-muse-skills","name":"Awesome Muse Skills","cat":"合集","zh":"3485个技能大合集，量大但质量参差，装前逐个审查","verdict":"谨慎","install":"从这个合集里挑适合我的技能，先审查再装：https://github.com/aicodedecode/awesome-muse-skills"}
+]
