@@ -141,8 +141,8 @@ def main():
         wl = [f"# 🏆 Muse 中文技能周榜 · {wk}", "", f"收录 {len(out)} · 存活 {len(out)-dead}", "", "## 星数 TOP 10"]
         wl += [f"{i+1}. **{x['name']}** ⭐{x['stars']:,} · {x['cat']} · {x['verdict']}" for i,x in enumerate(out[:10]) if x['stars']]
         wl += ["", "👉 https://hooerlab.github.io/muse-zh-hub/"]
-        (ROOT/"weekly").mkdir(exist_ok=True)
-        (ROOT/"weekly"/f"{wk}.md").write_text("\n".join(wl), encoding="utf-8")
+        (ROOT/"daily").mkdir(exist_ok=True)
+        (ROOT/"daily"/f"weekly-{wk}.md").write_text("\n".join(wl), encoding="utf-8")
     print(today, len(out), "alive", len(out)-dead)
 if __name__ == "__main__":
     main()
