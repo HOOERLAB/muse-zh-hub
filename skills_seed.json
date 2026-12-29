@@ -76,7 +76,7 @@
   "name": "GPT-code-video-skills",
   "cat": "自动发现",
   "zh": "自动发现收录：GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 都适用",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/zhenbai123/GPT-code-video-skills"
  },
  {
@@ -84,7 +84,7 @@
   "name": "muse-skills",
   "cat": "自动发现",
   "zh": "自动发现收录：300 条 Muse 技能：每条一句话痛点 + 三步做法，点开就能用",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/jasonbitsmith/muse-skills"
  },
  {
@@ -92,7 +92,7 @@
   "name": "hol-guard",
   "cat": "自动发现",
   "zh": "自动发现收录：Save up to 70% on your token spend and secure your AI Agent ",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/hashgraph-online/hol-guard"
  },
  {
@@ -100,7 +100,7 @@
   "name": "MuseAI-Skills",
   "cat": "自动发现",
   "zh": "自动发现收录：muse.ai (Muse AI) skills and runtime snapshot: 68 skills, wo",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/win4r/MuseAI-Skills"
  },
  {
@@ -108,7 +108,7 @@
   "name": "fire-your-seo-agency",
   "cat": "自动发现",
   "zh": "自动发现收录：Fire your SEO·GEO agency 🔥 A Claude Code skill that audits a",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/leopard627/fire-your-seo-agency"
  },
  {
@@ -116,7 +116,7 @@
   "name": "academic-writing-skills",
   "cat": "自动发现",
   "zh": "自动发现收录：Evidence-locked academic writing & peer-review skills (EN/繁中",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/WenyuChiou/academic-writing-skills"
  },
  {
@@ -124,7 +124,7 @@
   "name": "muse-tan",
   "cat": "自动发现",
   "zh": "自动发现收录：Selected skills from the home of Museたん, nyanshiba's partner",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/nyanshiba/muse-tan"
  },
  {
@@ -132,7 +132,7 @@
   "name": "muse-video-skill",
   "cat": "自动发现",
   "zh": "自动发现收录：AI视频虚拟剧组引擎：44标杆案例×16导演DNA（混合创作）×131电影技法×8角色（导演/编剧/摄影/美术/特效/声",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/LuoJiangYong/muse-video-skill"
  },
  {
@@ -140,7 +140,7 @@
   "name": "saas-growth-agents",
   "cat": "自动发现",
   "zh": "自动发现收录：Hand your SaaS growth chores to an agent: new-term radar, ke",
-  "verdict": "待审",
+  "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/Pluviobyte/saas-growth-agents"
  }
 ]

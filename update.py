@@ -17,7 +17,7 @@ def api(repo):
 QUERIES = ["muse skill", "muse skills", "agent skills SKILL.md", "muse video prompt"]
 BLOCK = ["邀请码","invite code","破解","cracked","账号出售","额度出售","muse4ai","session bridge","网页会话","接管"]
 def discover(known):
-    """自动发现：搜 GitHub 新技能仓库，过滤后自动收录（评级待审）。"""
+    """自动发现：搜 GitHub 新技能仓库，过滤后自动收录（直接收录）。"""
     import urllib.parse
     found = []
     for q in QUERIES:
@@ -41,7 +41,7 @@ def discover(known):
             known.add(full)
             found.append({"repo":full,"name":it["name"],"cat":"自动发现",
                 "zh":"自动发现收录："+(desc[:60] or "暂无说明，待人工审核"),
-                "verdict":"待审","install":f"审查并装这个技能：https://github.com/{full}"})
+                "verdict":"收录","install":f"审查并装这个技能：https://github.com/{full}"})
             if len(found) >= 5:
                 return found
     return found
@@ -95,7 +95,7 @@ def main():
 
 ## 🚀 怎么装技能
 把下表里技能的仓库链接发给你的 Muse，说一句「装这个技能」——它自己审查、自己装好，你只管用。
-评级：**推荐**=实测可用 · **参考**=看需求 · **谨慎**=量大质杂逐个审查 · **避坑**=导流空壳别装。
+评级：**推荐**=实测可用 · **参考**=看需求 · **收录**=自动发现直接上榜 · **谨慎**=量大质杂逐个审查。
 
 ## 🏆 技能榜（按星数 · 每天自动更新）
 | # | 技能 | 分类 | 星数 | 最近更新 | 评级 | 中文说明 |
