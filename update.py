@@ -14,8 +14,52 @@ def api(repo):
         except Exception:
             if attempt == 2: raise
             time.sleep(4 * (attempt + 1))
+QUERIES = ["muse skill", "muse skills", "agent skills SKILL.md", "muse video prompt"]
+BLOCK = ["邀请码","invite code","破解","cracked","账号出售","额度出售","muse4ai","session bridge","网页会话","接管"]
+def discover(known):
+    """自动发现：搜 GitHub 新技能仓库，过滤后自动收录（评级待审）。"""
+    import urllib.parse
+    found = []
+    for q in QUERIES:
+        url = "https://api.github.com/search/repositories?q=" + urllib.parse.quote(q) + "&sort=stars&order=desc&per_page=15"
+        req = urllib.request.Request(url, headers={"Accept":"application/vnd.github+json","User-Agent":"muse-zh-hub",
+            **({"Authorization":f"Bearer {TOKEN}"} if TOKEN else {})})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                items = json.load(r).get("items", [])
+        except Exception:
+            continue
+        for it in items:
+            full = it["full_name"]
+            if full in known or it.get("fork") or it["stargazers_count"] < 80:
+                continue
+            desc = (it.get("description") or "")
+            if any(b in (full+desc).lower() for b in BLOCK):
+                continue
+            if it["pushed_at"][:10] < "2026-01-01":
+                continue
+            known.add(full)
+            found.append({"repo":full,"name":it["name"],"cat":"自动发现",
+                "zh":"自动发现收录："+(desc[:60] or "暂无说明，待人工审核"),
+                "verdict":"待审","install":f"审查并装这个技能：https://github.com/{full}"})
+            if len(found) >= 5:
+                return found
+    return found
+
 def main():
     seed = json.loads((ROOT/"skills_seed.json").read_text(encoding="utf-8"))
+    # 上一轮自动发现的条目存在 skills.json 里，合并回来持久化（workflow 不提交 seed 文件也能累积）
+    prev = ROOT/"skills.json"
+    if prev.exists():
+        known0 = {x["repo"] for x in seed}
+        for x in json.loads(prev.read_text(encoding="utf-8")).get("skills", []):
+            if x["repo"] not in known0 and not any(b in x["repo"].lower() for b in BLOCK):
+                seed.append({k: x[k] for k in ("repo","name","cat","zh","verdict","install")})
+    new = discover({s["repo"] for s in seed})
+    if new:
+        seed = seed + new
+        (ROOT/"skills_seed.json").write_text(json.dumps(seed, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("auto-discovered", len(new), [n["repo"] for n in new])
     today = datetime.date.today().isoformat()
     out, dead = [], 0
     for s in seed:

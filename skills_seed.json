@@ -1,11 +1,146 @@
 [
- {"repo":"masonmosen/muse-video-prompt-skill","name":"Muse Video Prompt","cat":"视频","zh":"Muse内置视频六段式提示词+长片拼接+抽帧验收，阿澈实测装机","verdict":"推荐","install":"把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill"},
- {"repo":"Frio99/muse-ugc-skills","name":"Muse UGC Skills","cat":"赚钱","zh":"AI UGC带货口播全流程：脚本到成片，海外一条50-200美元的活","verdict":"推荐","install":"装这个技能：https://github.com/Frio99/muse-ugc-skills"},
- {"repo":"apimodels/muse-video-prompts","name":"Muse Video Prompts","cat":"视频","zh":"204条X上爆款Muse视频提示词合集，标注原作者","verdict":"参考","install":"打开这个仓库挑一条提示词改成我的题材：https://github.com/apimodels/muse-video-prompts"},
- {"repo":"Panniantong/Agent-Reach","name":"Agent-Reach","cat":"搜索","zh":"给Agent装眼睛：读X/Reddit/YouTube/小红书，13万星","verdict":"推荐","install":"装这个工具让我能读X和小红书：https://github.com/Panniantong/Agent-Reach"},
- {"repo":"Jonnyhlkw/muse-xkit","name":"muse-xkit","cat":"搜索","zh":"免登录免Key读X推文和评论，5种语言搜索","verdict":"推荐","install":"装这个X阅读工具：https://github.com/Jonnyhlkw/muse-xkit"},
- {"repo":"shuo4476-ship-it/muse-active-learning","name":"Muse主动学习","cat":"进化","zh":"遇到不会的活先去GitHub学，点头后再装，沉淀为技能","verdict":"推荐","install":"装这个主动学习技能：https://github.com/shuo4476-ship-it/muse-active-learning"},
- {"repo":"obra/superpowers","name":"Superpowers","cat":"编程","zh":"34万星Agent技能框架：需求分析/TDD/审查流程写代码","verdict":"推荐","install":"按这个框架的方法论帮我写代码：https://github.com/obra/superpowers"},
- {"repo":"D4Vinci/Scrapling","name":"Scrapling","cat":"搜索","zh":"11万星爬取框架，动态页转干净Markdown，带MCP","verdict":"参考","install":"用这个框架帮我抓这个网页：https://github.com/D4Vinci/Scrapling"},
- {"repo":"aicodedecode/awesome-muse-skills","name":"Awesome Muse Skills","cat":"合集","zh":"3485个技能大合集，量大但质量参差，装前逐个审查","verdict":"谨慎","install":"从这个合集里挑适合我的技能，先审查再装：https://github.com/aicodedecode/awesome-muse-skills"}
+ {
+  "repo": "masonmosen/muse-video-prompt-skill",
+  "name": "Muse Video Prompt",
+  "cat": "视频",
+  "zh": "Muse内置视频六段式提示词+长片拼接+抽帧验收，阿澈实测装机",
+  "verdict": "推荐",
+  "install": "把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill"
+ },
+ {
+  "repo": "Frio99/muse-ugc-skills",
+  "name": "Muse UGC Skills",
+  "cat": "赚钱",
+  "zh": "AI UGC带货口播全流程：脚本到成片，海外一条50-200美元的活",
+  "verdict": "推荐",
+  "install": "装这个技能：https://github.com/Frio99/muse-ugc-skills"
+ },
+ {
+  "repo": "apimodels/muse-video-prompts",
+  "name": "Muse Video Prompts",
+  "cat": "视频",
+  "zh": "204条X上爆款Muse视频提示词合集，标注原作者",
+  "verdict": "参考",
+  "install": "打开这个仓库挑一条提示词改成我的题材：https://github.com/apimodels/muse-video-prompts"
+ },
+ {
+  "repo": "Panniantong/Agent-Reach",
+  "name": "Agent-Reach",
+  "cat": "搜索",
+  "zh": "给Agent装眼睛：读X/Reddit/YouTube/小红书，13万星",
+  "verdict": "推荐",
+  "install": "装这个工具让我能读X和小红书：https://github.com/Panniantong/Agent-Reach"
+ },
+ {
+  "repo": "Jonnyhlkw/muse-xkit",
+  "name": "muse-xkit",
+  "cat": "搜索",
+  "zh": "免登录免Key读X推文和评论，5种语言搜索",
+  "verdict": "推荐",
+  "install": "装这个X阅读工具：https://github.com/Jonnyhlkw/muse-xkit"
+ },
+ {
+  "repo": "shuo4476-ship-it/muse-active-learning",
+  "name": "Muse主动学习",
+  "cat": "进化",
+  "zh": "遇到不会的活先去GitHub学，点头后再装，沉淀为技能",
+  "verdict": "推荐",
+  "install": "装这个主动学习技能：https://github.com/shuo4476-ship-it/muse-active-learning"
+ },
+ {
+  "repo": "obra/superpowers",
+  "name": "Superpowers",
+  "cat": "编程",
+  "zh": "34万星Agent技能框架：需求分析/TDD/审查流程写代码",
+  "verdict": "推荐",
+  "install": "按这个框架的方法论帮我写代码：https://github.com/obra/superpowers"
+ },
+ {
+  "repo": "D4Vinci/Scrapling",
+  "name": "Scrapling",
+  "cat": "搜索",
+  "zh": "11万星爬取框架，动态页转干净Markdown，带MCP",
+  "verdict": "参考",
+  "install": "用这个框架帮我抓这个网页：https://github.com/D4Vinci/Scrapling"
+ },
+ {
+  "repo": "aicodedecode/awesome-muse-skills",
+  "name": "Awesome Muse Skills",
+  "cat": "合集",
+  "zh": "3485个技能大合集，量大但质量参差，装前逐个审查",
+  "verdict": "谨慎",
+  "install": "从这个合集里挑适合我的技能，先审查再装：https://github.com/aicodedecode/awesome-muse-skills"
+ },
+ {
+  "repo": "zhenbai123/GPT-code-video-skills",
+  "name": "GPT-code-video-skills",
+  "cat": "自动发现",
+  "zh": "自动发现收录：GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 都适用",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/zhenbai123/GPT-code-video-skills"
+ },
+ {
+  "repo": "jasonbitsmith/muse-skills",
+  "name": "muse-skills",
+  "cat": "自动发现",
+  "zh": "自动发现收录：300 条 Muse 技能：每条一句话痛点 + 三步做法，点开就能用",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/jasonbitsmith/muse-skills"
+ },
+ {
+  "repo": "hashgraph-online/hol-guard",
+  "name": "hol-guard",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Save up to 70% on your token spend and secure your AI Agent ",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/hashgraph-online/hol-guard"
+ },
+ {
+  "repo": "win4r/MuseAI-Skills",
+  "name": "MuseAI-Skills",
+  "cat": "自动发现",
+  "zh": "自动发现收录：muse.ai (Muse AI) skills and runtime snapshot: 68 skills, wo",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/win4r/MuseAI-Skills"
+ },
+ {
+  "repo": "leopard627/fire-your-seo-agency",
+  "name": "fire-your-seo-agency",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Fire your SEO·GEO agency 🔥 A Claude Code skill that audits a",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/leopard627/fire-your-seo-agency"
+ },
+ {
+  "repo": "WenyuChiou/academic-writing-skills",
+  "name": "academic-writing-skills",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Evidence-locked academic writing & peer-review skills (EN/繁中",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/WenyuChiou/academic-writing-skills"
+ },
+ {
+  "repo": "nyanshiba/muse-tan",
+  "name": "muse-tan",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Selected skills from the home of Museたん, nyanshiba's partner",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/nyanshiba/muse-tan"
+ },
+ {
+  "repo": "LuoJiangYong/muse-video-skill",
+  "name": "muse-video-skill",
+  "cat": "自动发现",
+  "zh": "自动发现收录：AI视频虚拟剧组引擎：44标杆案例×16导演DNA（混合创作）×131电影技法×8角色（导演/编剧/摄影/美术/特效/声",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/LuoJiangYong/muse-video-skill"
+ },
+ {
+  "repo": "Pluviobyte/saas-growth-agents",
+  "name": "saas-growth-agents",
+  "cat": "自动发现",
+  "zh": "自动发现收录：Hand your SaaS growth chores to an agent: new-term radar, ke",
+  "verdict": "待审",
+  "install": "审查并装这个技能：https://github.com/Pluviobyte/saas-growth-agents"
+ }
 ]
