@@ -6,57 +6,124 @@
 <meta property="og:title" content="⚡ Muse 中文技能活源">
 <meta property="og:description" content="每天验活 · 中文说明 · 一键复制安装指令">
 <style>
-:root{--bg:#0d0a14;--card:#1a1426;--line:#2e2445;--txt:#f2eefc;--mut:#a79bc4;--acc:#8b5cf6;--gold:#f5c542}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:24px 16px 60px}
-h1{font-size:28px;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 16px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
-.stat b{font-size:20px;color:var(--gold)}
-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
-.cats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.cats button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.cats button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
-.card h3{margin:0 0 6px;font-size:18px}.card h3 a{color:var(--txt);text-decoration:none}
-.meta{color:var(--mut);font-size:13px}.zh{margin:8px 0;line-height:1.6}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px;margin-right:6px}
-.rec{color:#4ade80}.ref{color:#60a5fa}.warn{color:#fbbf24}
-.copy{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;font-size:14px}
-footer{color:var(--mut);font-size:13px;margin-top:30px;line-height:1.8}
-footer a{color:var(--acc)}
-</style></head><body><div class="wrap">
-<h1>⚡ Muse 中文技能活源</h1>
-<p class="sub">每天验活 · 中文说明 · 一键复制安装指令。中文用户找 Muse 技能的第一站。</p>
+@keyframes glitch1{0%,92%,100%{transform:translate(0);opacity:0}93%{transform:translate(-3px,2px);opacity:.9}96%{transform:translate(3px,-2px);opacity:.9}}
+@keyframes glitch2{0%,90%,100%{transform:translate(0);opacity:0}91%{transform:translate(3px,-1px);opacity:.9}95%{transform:translate(-3px,1px);opacity:.9}}
+@keyframes scan{from{top:-10%}to{top:110%}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes ring{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes shine{from{background-position:200% center}to{background-position:-200% center}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+*{box-sizing:border-box}
+body{margin:0;background:#030208;color:#e6edf3;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.banner{position:relative;padding:38px 16px 26px;text-align:center;background:radial-gradient(ellipse at 50% -20%,#3b0764 0%,#120826 55%,#030208 100%);overflow:hidden}
+.banner canvas{position:absolute;inset:0;width:100%;height:100%}
+.scanline{position:absolute;left:0;right:0;height:70px;background:linear-gradient(transparent,rgba(167,139,250,.14),transparent);animation:scan 4.5s linear infinite;pointer-events:none}
+.orb{position:relative;width:78px;height:78px;margin:0 auto}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(167,139,250,.7);animation:ring 9s linear infinite}
+.orb .ring2{position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(245,197,66,.5);animation:ring 6s linear infinite reverse}
+.orb .bolt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 0 16px #a78bfa)}
+.titlewrap{position:relative;display:inline-block;margin-top:16px}
+.title{font-size:34px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#c4b5fd,#f5c542,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.g1,.g2{position:absolute;inset:0;font-size:34px;font-weight:900;letter-spacing:2px;pointer-events:none}
+.g1{color:#22d3ee;animation:glitch1 3.2s infinite}
+.g2{color:#f43f5e;animation:glitch2 3.2s infinite}
+.sub{position:relative;color:#f5c542;font-size:12px;letter-spacing:4px;margin-top:8px}
+.term{position:relative;margin:18px auto 0;max-width:440px;background:rgba(0,0,0,.65);border:1px solid #4c1d95;border-radius:10px;padding:11px 14px;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#4ade80;min-height:62px;box-shadow:inset 0 0 24px rgba(74,222,128,.08)}
+.cursor{display:inline-block;width:8px;height:14px;background:#4ade80;vertical-align:-2px;animation:blink 1s infinite}
+.ticker{overflow:hidden;background:#0a0418;border-top:1px solid #4c1d95;border-bottom:1px solid #4c1d95;padding:8px 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:marquee 20s linear infinite;font-size:12.5px;color:#c4b5fd;font-weight:700}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.stat{background:linear-gradient(150deg,rgba(76,29,149,.5),#0a0418);border:1px solid #6d28d9;border-radius:14px;padding:11px 18px;box-shadow:0 0 16px rgba(139,92,246,.25)}
+.stat b{font-size:21px;color:#f5c542}
+input{width:100%;padding:13px 15px;border-radius:14px;border:1px solid #4c1d95;background:#0a0418;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#a78bfa;box-shadow:0 0 18px rgba(167,139,250,.45)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.cats button{background:#0a0418;color:#b7a8d9;border:1px solid #4c1d95;border-radius:999px;padding:6px 15px;cursor:pointer;font-size:13px}
+.cats button.on{background:linear-gradient(90deg,#6d28d9,#a855f7);color:#fff;border-color:#a78bfa;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:13px;perspective:800px}
+.card{position:relative;background:linear-gradient(150deg,rgba(76,29,149,.5),rgba(10,4,24,.95));border:1px solid #6d28d9;border-radius:16px;padding:16px;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 16px rgba(139,92,246,.25)}
+.card:hover{transform:rotateX(5deg) rotateY(-5deg) translateZ(6px)}
+.card h3{margin:0 52px 5px 0;font-size:17px}
+.card h3 a{color:#fff;text-decoration:none}
+.meta{color:#f5c542;font-size:12.5px;font-weight:700}
+.zh{color:#b7a8d9;font-size:13.5px;line-height:1.7;margin:9px 0 13px}
+.tag{position:absolute;top:13px;right:13px;font-size:10.5px;font-weight:900;padding:2px 9px;border-radius:999px}
+.rec{background:linear-gradient(90deg,#16a34a,#4ade80);color:#04150a}
+.ref{background:linear-gradient(90deg,#1d4ed8,#60a5fa);color:#fff}
+.warn-t{background:linear-gradient(90deg,#b45309,#fbbf24);color:#1a1002}
+.rank{position:absolute;bottom:6px;right:14px;font-size:30px;font-weight:900;color:rgba(167,139,250,.16);pointer-events:none}
+.copy{background:linear-gradient(90deg,#6d28d9,#a855f7);color:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:13.5px;font-weight:700;box-shadow:0 0 16px rgba(168,85,247,.5)}
+.copy:active{transform:scale(.96)}
+h2{font-size:19px;margin:30px 0 12px;color:#fff}
+h2 span{color:#a78bfa}
+.warnbox{background:linear-gradient(120deg,rgba(190,18,60,.16),rgba(210,153,34,.1));border:1px solid #e11d48;border-radius:16px;padding:15px 17px;font-size:13.5px;color:#fda4af;line-height:2;box-shadow:0 0 20px rgba(225,29,72,.22)}
+.tri{display:flex;gap:10px;flex-wrap:wrap}
+.tri a{flex:1;min-width:150px;text-align:center;background:#0a0418;border:1px solid #4c1d95;border-radius:16px;padding:15px 6px;font-size:12.5px;color:#b7a8d9;text-decoration:none}
+.tri b{display:block;color:#fff;font-size:14px;margin:6px 0 3px}
+.tri .on{border-color:#a78bfa;box-shadow:0 0 22px rgba(167,139,250,.55);background:linear-gradient(160deg,#2a1052,#0a0418)}
+footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-height:1.9}
+</style></head><body>
+<div class="banner">
+<canvas id="stars"></canvas><div class="scanline"></div>
+<div class="orb"><div class="ring"></div><div class="ring2"></div><div class="bolt">⚡</div></div>
+<div class="titlewrap"><div class="title">Muse 中文技能活源</div><div class="g1">Muse 中文技能活源</div><div class="g2">Muse 中文技能活源</div></div>
+<div class="sub">每 天 验 活 · 一 键 安 装 · 避 坑 指 南</div>
+<div class="term"><span id="typed"></span><span class="cursor"></span></div>
+</div>
+<div class="ticker"><div id="ticker"></div></div>
+<div class="wrap">
 <div class="stats" id="stats"></div>
-<input id="q" placeholder="搜索技能：视频 / 赚钱 / 搜索 / 编程…">
+<input id="q" placeholder="🔍 搜索技能：视频 / 赚钱 / 搜索 / 编程…">
 <div class="cats" id="cats"></div>
-<div id="list"></div>
-<footer>
-避坑：邀请码导流型合集、接管网页会话型工具（封号风险）、卖账号卖额度——别碰。<br>
-HOOERLAB 三件套：<a href="https://hooerlab.github.io/zemo-lab/">zemo-lab 中文自签活源</a> ·
-<a href="https://hooerlab.github.io/local-ai-guide/">local-ai-guide 本地AI指南</a> ·
-<a href="https://github.com/HOOERLAB/muse-zh-hub">GitHub 仓库</a>
-</footer></div>
+<div class="grid" id="list"></div>
+<h2>🚫 <span>避坑名单</span></h2>
+<div class="warnbox">邀请码导流合集 — 只有 README 没有真技能，别装<br>接管网页会话工具 — 有封号风险，主力号别碰<br>卖账号卖额度 — 与本源无关，风险自担</div>
+<h2>⚡ <span>HOOERLAB 三件套</span></h2>
+<div class="tri">
+<a href="https://hooerlab.github.io/zemo-lab/">📱<b>zemo-lab</b>中文自签活源</a>
+<a href="https://hooerlab.github.io/local-ai-guide/">🤖<b>local-ai-guide</b>本地 AI 指南</a>
+<a class="on" href="https://github.com/HOOERLAB/muse-zh-hub">🧩<b>muse-zh-hub</b>中文技能活源</a>
+</div>
+<footer>每天 08:30（香港时间）自动验活 · 失效连续 3 天自动下架 · 投稿开 Issue</footer>
+</div>
 <script>
 let DATA=null,cat="全部";
-const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn":"ref";
-fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;render()});
+const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn-t":"ref";
+fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;
+  const t=d.skills.slice(0,6).map(s=>"⚡ "+s.name.toUpperCase()+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
+  document.getElementById("ticker").innerHTML=t+t;render()});
 function render(){
   const s=DATA.skills;
   document.getElementById("stats").innerHTML=
-    `<div class="stat"><b>${DATA.total}</b> 收录技能</div><div class="stat"><b>${DATA.alive}</b> 今日存活</div><div class="stat"><b>${DATA.generated}</b> 验活日期</div>`;
+    `<div class="stat"><b>${DATA.total}</b> 收录技能</div><div class="stat"><b>${DATA.alive}/${DATA.total}</b> 今日存活</div><div class="stat"><b>${DATA.generated}</b> 验活日期</div>`;
   const cats=["全部",...new Set(s.map(x=>x.cat))];
   document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
   const q=document.getElementById("q").value.trim().toLowerCase();
   const list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(!q||(x.name+x.zh+x.cat).toLowerCase().includes(q)));
-  document.getElementById("list").innerHTML=list.map(x=>`
-   <div class="card"><h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>
-   <div class="meta"><span class="tag">${x.cat}</span><span class="tag ${vc(x.verdict)}">${x.verdict}</span>
-   ${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · 更新 ${x.updated||"-"}</div>
+  document.getElementById("list").innerHTML=list.map((x,i)=>`
+   <div class="card"><span class="tag ${vc(x.verdict)}">${x.verdict}</span>
+   <h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>
+   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · ${x.cat} · 更新 ${x.updated||"-"}</div>
    <p class="zh">${x.zh}</p>
-   <button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓'" data-t="${x.install.replace(/"/g,"&quot;")}">复制安装指令</button></div>`).join("")
-   ||"<p class='sub'>没找到，换个词试试。</p>";
+   <button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓ 发给你的 Muse'" data-t="${x.install.replace(/"/g,"&quot;")}">复制安装指令</button>
+   <div class="rank">${String(i+1).padStart(2,"0")}</div></div>`).join("")
+   ||"<p style='color:#b7a8d9'>没找到，换个词试试。</p>";
 }
 document.getElementById("q").addEventListener("input",render);
+(function(){
+var c=document.getElementById('stars'),x=c.getContext('2d'),W,H,ps=[];
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+rs();addEventListener('resize',rs);
+for(var i=0;i<110;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.0016+.0004,o:Math.random()*6});
+(function draw(){x.clearRect(0,0,W,H);ps.forEach(function(p){p.y-=p.s;if(p.y<0)p.y=1;p.o+=.03;
+x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fillStyle='rgba(196,181,253,'+(0.35+0.65*Math.abs(Math.sin(p.o)))+')';x.fill()});
+requestAnimationFrame(draw)})();
+var lines=['$ muse-zh-hub verify --daily','✓ 技能存活 · 星数已刷新','✓ 失效已标记 · 避坑名单已更新','> 把链接发给你的 Muse，说：装这个技能'],li=0,ci=0,el=document.getElementById('typed'),buf='';
+(function type(){var line=lines[li];
+if(ci<=line.length){el.innerHTML=buf+line.slice(0,ci);ci++;setTimeout(type,42)}
+else{buf+=line+'<br>';li++;ci=0;
+if(li>=lines.length){setTimeout(function(){buf='';li=0;type()},3800)}else setTimeout(type,420)}})();
+})();
 </script></body></html>
