@@ -7,6 +7,7 @@
 <meta property="og:description" content="Verified daily · rated & safety-checked · one-click install prompts">
 <meta property="og:image" content="https://hooerlab.github.io/muse-zh-hub/banner.svg">
 <meta property="og:url" content="https://hooerlab.github.io/muse-zh-hub/en.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="canonical" href="https://hooerlab.github.io/muse-zh-hub/en.html"><link rel="alternate" hreflang="zh-CN" href="https://hooerlab.github.io/muse-zh-hub/"><link rel="alternate" hreflang="en" href="https://hooerlab.github.io/muse-zh-hub/en.html"><link rel="alternate" hreflang="x-default" href="https://hooerlab.github.io/muse-zh-hub/"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="HOOERLAB muse-zh-hub">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hooerlab.github.io/muse-zh-hub/banner.svg">
 <style>
@@ -70,7 +71,7 @@ h2{font-size:19px;margin:30px 0 12px;color:#fff}
 h2 span{color:#a78bfa}
 .warnbox{background:linear-gradient(120deg,rgba(190,18,60,.16),rgba(210,153,34,.1));border:1px solid #e11d48;border-radius:16px;padding:15px 17px;font-size:13.5px;color:#fda4af;line-height:2;box-shadow:0 0 20px rgba(225,29,72,.22)}
 .tri{display:flex;gap:10px;flex-wrap:wrap}
-.tri a{flex:1;min-width:150px;text-align:center;background:#0a0418;border:1px solid #4c1d95;border-radius:16px;padding:15px 6px;font-size:12.5px;color:#b7a8d9;text-decoration:none}
+.tri a,.tri>div{flex:1;min-width:150px;text-align:center;background:#0a0418;border:1px solid #4c1d95;border-radius:16px;padding:15px 6px;font-size:12.5px;color:#b7a8d9;text-decoration:none}
 .tri b{display:block;color:#fff;font-size:14px;margin:6px 0 3px}
 .tri .on{border-color:#a78bfa;box-shadow:0 0 22px rgba(167,139,250,.55);background:linear-gradient(160deg,#2a1052,#0a0418)}
 footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-height:1.9}
@@ -85,27 +86,51 @@ footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-hei
 <div class="ticker"><div id="ticker"></div></div>
 <div class="wrap">
 <div class="stats" id="stats"></div>
-<div class="cta"><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🌠 Wish Pool<small>Request a skill you want</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🎨 Custom Skill (99 CNY)<small>Want a bespoke skill? ¥99/order, leave a wish</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/tree/main/daily">📰 Daily Report<small>Daily verification intel</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/tree/main/weekly">🏆 Weekly Top<small>Top 10 by stars</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star Us<small>Support the live directory</small></a><a href="index.html">🌐 中文<small>中文活目录</small></a></div>
+<div class="cta"><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🌠 Wish Pool<small>Request a skill you want</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🎨 Custom Skill (99 CNY)<small>Want a bespoke skill? ¥99/order, leave a wish</small></a><a id="dailyLink" href="https://github.com/HOOERLAB/muse-zh-hub/tree/main/daily">📰 Daily Report<small>Daily verification intel</small></a><a id="weeklyLink" href="https://github.com/HOOERLAB/muse-zh-hub/tree/main/weekly">🏆 Weekly Top<small>Top 10 by stars</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star Us<small>Support the live directory</small></a><a href="index.html">🌐 中文<small>中文活目录</small></a></div>
 <p style="color:#b7a8d9;font-size:13px;line-height:1.8">Ratings: <b>Recommended</b> = hand-picked, install first · <b>Reference</b> = depends on your needs · <b>Listed</b> = auto-discovered and live · <b>Caution</b> = huge mixed collections, review each item · <b>🧪 Tested</b> = actually installed and verified (4 so far). All-platform flagship hub: <a style="color:#a78bfa" href="https://hooerlab.github.io/ai-zh-hub/en.html">ai-zh-hub</a></p>
 
 <h2>🎁 <span>One-Click Starter Bundles</span></h2>
-<div class="bundles"><div class="bundle"><h3>🌱 Starter Trio</h3><p>Just set up your AI assistant? Start here: the official standard, a proven workflow, and eyes on the web.</p><ul><li><a style="color:#fff" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">skills</a> — Anthropic's official skill library, the SKILL.md standard 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Superpowers</a> — requirements / TDD / code-review workflow 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Agent-Reach</a> — give your agent eyes: read X / Reddit / YouTube / Xiaohongshu</li></ul><button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='Copied ✓ send it to your Muse'" data-t="Please review and install this skill bundle (Starter Trio) one by one. Before installing each, read its SKILL.md and scripts; warn me first if anything looks risky, install only when safe, and report what each one added:&#10;1. skills: https://github.com/anthropics/skills (Anthropic official skill library, SKILL.md standard, tested)&#10;2. Superpowers: https://github.com/obra/superpowers (requirements/TDD/review workflow, tested)&#10;3. Agent-Reach: https://github.com/Panniantong/Agent-Reach (read X/Reddit/YouTube/Xiaohongshu)">Copy the full install prompt</button></div><div class="bundle"><h3>💰 Money Trio</h3><p>Want your AI to help you earn? Marketing playbooks, UGC ads and search traffic in one bundle.</p><ul><li><a style="color:#fff" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">marketingskills</a> — conversion / copywriting / SEO / analytics 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/Frio99/muse-ugc-skills" target="_blank" rel="noopener">Muse UGC Skills</a> — AI UGC ad videos end to end: script to final cut</li><li><a style="color:#fff" href="https://github.com/leopard627/fire-your-seo-agency" target="_blank" rel="noopener">fire-your-seo-agency</a> — SEO/AEO/GEO audit so AI search can find you</li></ul><button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='Copied ✓ send it to your Muse'" data-t="Please review and install this skill bundle (Money Trio) one by one. Before installing each, read its SKILL.md and scripts; warn me first if anything looks risky, install only when safe, and report what each one added:&#10;1. marketingskills: https://github.com/coreyhaines31/marketingskills (marketing skills: conversion/copy/SEO/analytics, tested)&#10;2. Muse UGC Skills: https://github.com/Frio99/muse-ugc-skills (AI UGC ad videos end to end)&#10;3. fire-your-seo-agency: https://github.com/leopard627/fire-your-seo-agency (SEO/AEO/GEO audit)">Copy the full install prompt</button></div><div class="bundle"><h3>🎬 Video Trio</h3><p>Making video? Prompt craft, proven viral material and a full production pipeline.</p><ul><li><a style="color:#fff" href="https://github.com/masonmosen/muse-video-prompt-skill" target="_blank" rel="noopener">Muse Video Prompt</a> — six-part video prompts + long-form stitching + frame checks 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/apimodels/muse-video-prompts" target="_blank" rel="noopener">Muse Video Prompts</a> — 204 viral video prompts from X, remix one for your topic</li><li><a style="color:#fff" href="https://github.com/sonlovinbot-team/Muse-animated-short-film" target="_blank" rel="noopener">Muse-animated-short-film</a> — AI animated shorts: idea to MP4, script/keyframes/voice/edit</li></ul><button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='Copied ✓ send it to your Muse'" data-t="Please review and install this skill bundle (Video Trio) one by one. Before installing each, read its SKILL.md and scripts; warn me first if anything looks risky, install only when safe, and report what each one added:&#10;1. Muse Video Prompt: https://github.com/masonmosen/muse-video-prompt-skill (six-part video prompts + frame checks, tested)&#10;2. Muse Video Prompts: https://github.com/apimodels/muse-video-prompts (204 viral video prompts)&#10;3. Muse-animated-short-film: https://github.com/sonlovinbot-team/Muse-animated-short-film (AI animated shorts, idea to MP4)">Copy the full install prompt</button></div></div>
+<div class="bundles"><div class="bundle"><h3>🌱 Starter Trio</h3><p>Just set up your AI assistant? Start here: the official standard, a proven workflow, and eyes on the web.</p><ul><li><a style="color:#fff" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">skills</a> — Anthropic's official skill library, the SKILL.md standard 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Superpowers</a> — requirements / TDD / code-review workflow 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Agent-Reach</a> — give your agent eyes: read X / Reddit / YouTube / Xiaohongshu</li></ul><button class="copy" onclick="copyTxt(this.dataset.t,this,'Copied ✓ send it to your Muse')" data-t="Please review and install this skill bundle (Starter Trio) one by one. Before installing each, read its SKILL.md and scripts; warn me first if anything looks risky, install only when safe, and report what each one added:&#10;1. skills: https://github.com/anthropics/skills (Anthropic official skill library, SKILL.md standard, tested)&#10;2. Superpowers: https://github.com/obra/superpowers (requirements/TDD/review workflow, tested)&#10;3. Agent-Reach: https://github.com/Panniantong/Agent-Reach (read X/Reddit/YouTube/Xiaohongshu)">Copy the full install prompt</button></div><div class="bundle"><h3>💰 Money Trio</h3><p>Want your AI to help you earn? Marketing playbooks, UGC ads and search traffic in one bundle.</p><ul><li><a style="color:#fff" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">marketingskills</a> — conversion / copywriting / SEO / analytics 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/Frio99/muse-ugc-skills" target="_blank" rel="noopener">Muse UGC Skills</a> — AI UGC ad videos end to end: script to final cut</li><li><a style="color:#fff" href="https://github.com/leopard627/fire-your-seo-agency" target="_blank" rel="noopener">fire-your-seo-agency</a> — SEO/AEO/GEO audit so AI search can find you</li></ul><button class="copy" onclick="copyTxt(this.dataset.t,this,'Copied ✓ send it to your Muse')" data-t="Please review and install this skill bundle (Money Trio) one by one. Before installing each, read its SKILL.md and scripts; warn me first if anything looks risky, install only when safe, and report what each one added:&#10;1. marketingskills: https://github.com/coreyhaines31/marketingskills (marketing skills: conversion/copy/SEO/analytics, tested)&#10;2. Muse UGC Skills: https://github.com/Frio99/muse-ugc-skills (AI UGC ad videos end to end)&#10;3. fire-your-seo-agency: https://github.com/leopard627/fire-your-seo-agency (SEO/AEO/GEO audit)">Copy the full install prompt</button></div><div class="bundle"><h3>🎬 Video Trio</h3><p>Making video? Prompt craft, proven viral material and a full production pipeline.</p><ul><li><a style="color:#fff" href="https://github.com/masonmosen/muse-video-prompt-skill" target="_blank" rel="noopener">Muse Video Prompt</a> — six-part video prompts + long-form stitching + frame checks 🧪 Tested</li><li><a style="color:#fff" href="https://github.com/apimodels/muse-video-prompts" target="_blank" rel="noopener">Muse Video Prompts</a> — 204 viral video prompts from X, remix one for your topic</li><li><a style="color:#fff" href="https://github.com/sonlovinbot-team/Muse-animated-short-film" target="_blank" rel="noopener">Muse-animated-short-film</a> — AI animated shorts: idea to MP4, script/keyframes/voice/edit</li></ul><button class="copy" onclick="copyTxt(this.dataset.t,this,'Copied ✓ send it to your Muse')" data-t="Please review and install this skill bundle (Video Trio) one by one. Before installing each, read its SKILL.md and scripts; warn me first if anything looks risky, install only when safe, and report what each one added:&#10;1. Muse Video Prompt: https://github.com/masonmosen/muse-video-prompt-skill (six-part video prompts + frame checks, tested)&#10;2. Muse Video Prompts: https://github.com/apimodels/muse-video-prompts (204 viral video prompts)&#10;3. Muse-animated-short-film: https://github.com/sonlovinbot-team/Muse-animated-short-film (AI animated shorts, idea to MP4)">Copy the full install prompt</button></div></div>
 <p style="color:#b7a8d9;font-size:13px;line-height:1.8">Safety badges: 🛡 has skill files / 🚫 no skill files / ⚠ ships scripts (review before installing) / ✅ no scripts / 📜 license / 🗄 archived / 🕐 days since update. Unknowns are labeled unknown — never invented.</p>
 <input id="q" placeholder="🔍 Search skills: video / marketing / search / coding…">
 <div class="cats" id="cats"></div><div class="cats" id="plats"></div><div class="cats" id="verdicts"></div><div class="cats" id="sorts"></div>
 <div class="grid" id="list"></div>
 <h2>🚫 <span>Red-Flag List</span></h2>
 <div class="warnbox">Invite-code funnel collections — README only, no real skills. Skip them.<br>Session-hijacking web tools — account-ban risk. Keep them off your main account.<br>Account / quota sellers — unrelated to this directory, at your own risk.</div>
-<h2>⚡ <span>The HOOERLAB Trio</span></h2>
+<h2>⚡ <span>The HOOERLAB Matrix</span></h2>
 <div class="tri">
 <a href="https://hooerlab.github.io/zemo-lab/">📱<b>zemo-lab</b>Chinese sideload live source</a>
 <a href="https://hooerlab.github.io/local-ai-guide/">🤖<b>local-ai-guide</b>Local AI guide</a>
-<a class="on" href="https://github.com/HOOERLAB/muse-zh-hub">🧩<b>muse-zh-hub</b>Chinese skill live source</a>
+<a href="https://hooerlab.github.io/ai-zh-hub/en.html">🧩<b>ai-zh-hub</b>All-platform flagship</a>
+<div class="on">🧩<b>muse-zh-hub</b>Muse zone (this page)</div>
 </div>
-<footer>Verified daily at 08:30 (UTC+8) · dead skills auto-removed after 3 failed checks · submit via Issue · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">Wish Pool / Custom Skill (99 CNY)</a> · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star</a> · <a style="color:#a78bfa" href="index.html">🌐 中文</a></footer>
+<footer>Verified daily at 08:30 (UTC+8) · 404 for 3 straight days = delisted (archived not counted alive) · submit via Issue · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">Wish Pool / Custom Skill (99 CNY)</a> · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star</a> · <a style="color:#a78bfa" href="index.html">🌐 中文</a></footer>
 </div>
 <script>
 let DATA=null,cat="全部",plat="全部平台",verdict="全部评级",onlyTested=false,sortMode="muse";
+
+const esc=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const safeUrl=u=>/^https:\/\/github\.com\//.test(String(u||""))?esc(u):"#";
+function setF(k,v){if(k==="cat")cat=v;else if(k==="plat")plat=v;else if(k==="verdict")verdict=v;else if(k==="sort")sortMode=v;else if(k==="dom"&&typeof dom!=="undefined")dom=v;render()}
+(function(){const p=new URLSearchParams(location.search);
+  if(p.get("cat"))cat=p.get("cat"); if(p.get("plat"))plat=p.get("plat");
+  if(p.get("verdict"))verdict=p.get("verdict"); if(p.get("sort"))sortMode=p.get("sort");
+  if(p.get("tested")==="1")onlyTested=true;
+  if(p.get("dom")&&typeof dom!=="undefined")dom=p.get("dom");
+  window.__initQ=p.get("q")||"";})();
+function syncURL(){const p=new URLSearchParams();const q=document.getElementById("q").value.trim();
+  if(q)p.set("q",q); if(cat!=="全部")p.set("cat",cat); if(plat!=="全部平台")p.set("plat",plat);
+  if(verdict!=="全部评级")p.set("verdict",verdict); if(onlyTested)p.set("tested","1");
+  if(sortMode!=="stars"&&sortMode!=="muse")p.set("sort",sortMode);
+  if(typeof dom!=="undefined"&&dom!=="全部")p.set("dom",dom);
+  history.replaceState(null,"",location.pathname+(p.toString()?"?"+p.toString():""))}
+(function(){const d=new Date(Date.now()+8*3600*1000);const iso=d.toISOString().slice(0,10);
+  const t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));
+  const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);
+  const wk=t.getUTCFullYear()+"-W"+String(1+Math.round(((t-new Date(Date.UTC(t.getUTCFullYear(),0,4)))/86400000-3+((new Date(Date.UTC(t.getUTCFullYear(),0,4)).getUTCDay()+6)%7))/7)).padStart(2,"0");
+  const dl=document.getElementById("dailyLink"),wl=document.getElementById("weeklyLink");
+  if(dl)dl.href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/daily/"+iso+".md";
+  if(wl)wl.href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/weekly/"+wk+".md";})();
 
 const CAT_EN={"全部":"All","合集":"Collections","编程":"Coding","搜索":"Search","视频":"Video","赚钱":"Money","学术":"Academic","官方技能库":"Official","设计":"Design","MCP":"MCP","进化":"Self-improve","提示词":"Prompts","安全":"Security","工具":"Tools","语音":"Voice"};
 const VERDICT_EN={"全部评级":"All ratings","推荐":"Recommended","参考":"Reference","收录":"Listed","谨慎":"Caution"};
@@ -114,40 +139,43 @@ const catEn=c=>CAT_EN[c]||c, verdictEn=v=>VERDICT_EN[v]||v, platEn=p=>PLAT_EN[p]
 const secBadge=x=>{const s=x.security||{};const p=[];
   p.push(s.has_skill_file===true?"🛡 skill files":s.has_skill_file===false?"🚫 no skill files":"❔ skill files unknown");
   p.push(s.has_scripts===true?"⚠ scripts ×"+(s.script_count||""):s.has_scripts===false?"✅ no scripts":"❔ scripts unknown");
-  p.push("📜"+(s.license||"license unknown"));
-  if(s.archived)p.push("🗄 archived");
+  p.push("📜"+(s.license||"no license/unknown"));
+  if(s.archived)p.push("🗄 archived·not counted alive");
+  const down=[];if(s.has_skill_file===false)down.push("no skill file");if(!s.license)down.push("no license");if(s.archived)down.push("archived");if(down.length)p.push("⬇ downgraded ("+down.join("/")+")");
   if(s.updated_days!=null)p.push("🕐 updated "+s.updated_days+"d ago");
   return p.join(" · ")};
 const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn-t":"ref";
 fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;
-  const t=d.skills.slice(0,6).map(s=>"⚡ "+s.name.toUpperCase()+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
+  const t=d.skills.slice(0,6).map(s=>"⚡ "+esc(s.name.toUpperCase())+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
   document.getElementById("ticker").innerHTML=t+t;render()});
 function render(){
+  if(window.__initQ){document.getElementById("q").value=window.__initQ;window.__initQ=""}
   const s=DATA.skills;
   document.getElementById("stats").innerHTML=
-    `<div class="stat"><b>${DATA.total}</b> skills listed</div><div class="stat"><b>${DATA.alive}/${DATA.total}</b> alive today</div><div class="stat"><b>${DATA.generated}</b> last verified</div>`;
+    `<div class="stat"><b>${esc(DATA.total)}</b> skills listed</div><div class="stat"><b>${esc(DATA.alive)}/${esc(DATA.total)}</b> alive today</div><div class="stat"><b>${s.filter(x=>x.tested).length}</b> 🧪 tested</div><div class="stat"><b>${s.filter(x=>(x.security||{}).has_skill_file).length}</b> 🛡 skill files</div><div class="stat"><b>${esc(DATA.generated)}</b> verified (UTC+8)</div>`;
   const cats=["全部",...new Set(s.map(x=>x.cat))];
-  document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${catEn(c)}</button>`).join("");
-  const plats=["全部平台",...new Set(s.map(x=>x.platform||"全平台"))];
-  document.getElementById("plats").innerHTML=plats.map(c=>`<button class="${c===plat?'on':''}" onclick="plat='${c}';render()">${platEn(c)}</button>`).join("");
+  document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-v="${esc(c)}" onclick="setF('cat',this.dataset.v)">${esc(catEn(c))}</button>`).join("");
+  const plats=["全部平台",...new Set(s.flatMap(x=>x.platforms||String(x.platform||"SKILL.md通用").split("/")))];
+  document.getElementById("plats").innerHTML=plats.map(c=>`<button class="${c===plat?'on':''}" data-v="${esc(c)}" onclick="setF('plat',this.dataset.v)">${esc(platEn(c))}</button>`).join("");
   const vs=["全部评级",...new Set(s.map(x=>x.verdict))];
-  document.getElementById("verdicts").innerHTML=vs.map(c=>`<button class="${c===verdict?'on':''}" onclick="verdict='${c}';render()">${verdictEn(c)}</button>`).join("")
+  document.getElementById("verdicts").innerHTML=vs.map(c=>`<button class="${c===verdict?'on':''}" data-v="${esc(c)}" onclick="setF('verdict',this.dataset.v)">${esc(verdictEn(c))}</button>`).join("")
     +`<button class="${onlyTested?'on':''}" onclick="onlyTested=!onlyTested;render()">🧪 Tested only</button>`;
   const sorts=[["stars","⭐ By stars"],["updated","🕐 Recently updated"],["muse","🧩 Muse first"]];
-  document.getElementById("sorts").innerHTML=sorts.map(([k,c])=>`<button class="${sortMode===k?'on':''}" onclick="sortMode='${k}';render()">${c}</button>`).join("");
+  document.getElementById("sorts").innerHTML=sorts.map(([k,c])=>`<button class="${sortMode===k?'on':''}" data-v="${esc(k)}" onclick="setF('sort',this.dataset.v)">${esc(c)}</button>`).join("");
   const q=document.getElementById("q").value.trim().toLowerCase();
-  let list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platform||"全平台")===plat)&&(verdict==="全部评级"||x.verdict===verdict)&&(!onlyTested||x.tested)&&(!q||(x.name+(x.desc||"")+x.zh+x.cat+catEn(x.cat)+x.repo).toLowerCase().includes(q)));
+  let list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platforms||String(x.platform||"").split("/")).includes(plat))&&(verdict==="全部评级"||x.verdict===verdict)&&(!onlyTested||x.tested)&&(!q||q.split(/\s+/).every(t=>(x.name+" "+x.zh+" "+x.cat+" "+x.repo+" "+(x.desc||"")+" "+x.verdict+" "+(x.platform||"")+" "+(((x.domestic||{}).platforms||[]).join(" "))+" "+(((x.domestic||{}).agents||[]).join(" "))+" "+((x.security||{}).license||"")).toLowerCase().includes(t))));
   const museScore=x=>((x.repo+x.name+x.zh).toLowerCase().includes("muse")?2:0)+(x.tested?3:0)+(x.verdict==="推荐"?1:0);
   list=list.slice().sort((a,b)=>sortMode==="updated"?(b.updated||"").localeCompare(a.updated||""):sortMode==="muse"?(museScore(b)-museScore(a)||(b.stars||0)-(a.stars||0)):(b.stars||0)-(a.stars||0));
   document.getElementById("list").innerHTML=list.map((x,i)=>`
-   <div class="card"><span class="tag ${vc(x.verdict)}">${verdictEn(x.verdict)}</span>
-   <h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>
-   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ dead"} · ${catEn(x.cat)} · ${platEn(x.platform||"全平台")}${x.tested?" · 🧪 Tested":""} · updated ${x.updated||"-"}</div>
+   <div class="card"><span class="tag ${vc(x.verdict)}">${esc(verdictEn(x.verdict))}</span>
+   <h3><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></h3>
+   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ dead"} · ${esc(catEn(x.cat))} · ${esc(platEn(x.platform||"SKILL.md通用"))}${x.tested?" · 🧪 Tested":""} · updated ${esc(x.updated||"-")}</div>
    <p class="zh">${x.desc||x.zh}</p>
-   <div class="sec">${secBadge(x)}</div>
-   <button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='Copied ✓ send it to your Muse'" data-t="${('Please review and install this skill: '+x.url+' — read its SKILL.md and any scripts first, warn me about risks, install only when safe, then tell me what it added.').replace(/"/g,"&quot;")}">Copy install prompt</button>
+   <div class="sec">${esc(secBadge(x))}</div>
+   <button class="copy" onclick="copyTxt(this.dataset.t,this,'Copied ✓ send it to your Muse')" data-t="${esc('Please review and install this skill: '+x.url+' — read its SKILL.md and any scripts first, warn me about risks, install only when safe, then tell me what it added.')}">Copy install prompt</button>
    <div class="rank">${String(i+1).padStart(2,"0")}</div></div>`).join("")
    ||"<p style='color:#b7a8d9'>Nothing found — try another keyword.</p>";
+  syncURL();
 }
 document.getElementById("q").addEventListener("input",render);
 (function(){
@@ -164,4 +192,4 @@ if(ci<=line.length){el.innerHTML=buf+line.slice(0,ci);ci++;setTimeout(type,42)}
 else{buf+=line+'<br>';li++;ci=0;
 if(li>=lines.length){setTimeout(function(){buf='';li=0;type()},3800)}else setTimeout(type,420)}})();
 })();
-</script></body></html>
+</script><script>window.copyTxt=function(t,btn,label){var en=document.documentElement.lang.indexOf('en')===0;function done(){if(btn){var o=btn.textContent;btn.textContent=label||(en?'Copied \u2713':'\u5df2\u590d\u5236 \u2713');setTimeout(function(){btn.textContent=o},2000)}}function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0.01';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(ok)done();else showBox()}function showBox(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 12px 12px 12px;z-index:9999;background:#1a0b33;border:1px solid #a78bfa;border-radius:14px;padding:12px;color:#fff';d.innerHTML='<div style="font-size:13px;margin-bottom:8px">'+(en?'Long-press the text below to select all and copy:':'\u957f\u6309\u4e0b\u9762\u6587\u5b57\u5168\u9009\u590d\u5236\uff1a')+'</div>';var ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;ta.style.cssText='width:100%;height:90px;background:#0a0418;color:#fff;border:1px solid #555;border-radius:8px;padding:8px';var b=document.createElement('button');b.textContent=en?'Close':'\u5173\u95ed';b.style.cssText='margin-top:8px;padding:8px 18px;border-radius:999px;border:1px solid #a78bfa;background:#2a1052;color:#fff';b.onclick=function(){d.remove()};d.appendChild(ta);d.appendChild(b);document.body.appendChild(d);ta.focus();ta.select()}if(navigator.clipboard&&window.isSecureContext){var p=navigator.clipboard.writeText(t);if(p&&p.then){p.then(done).catch(fallback)}else done()}else fallback()};</script></body></html>

@@ -7,6 +7,7 @@
 <meta property="og:description" content="每天验活 · 中文说明 · 一键复制安装指令">
 <meta property="og:image" content="https://hooerlab.github.io/muse-zh-hub/banner.svg">
 <meta property="og:url" content="https://hooerlab.github.io/muse-zh-hub/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="canonical" href="https://hooerlab.github.io/muse-zh-hub/"><link rel="alternate" hreflang="zh-CN" href="https://hooerlab.github.io/muse-zh-hub/"><link rel="alternate" hreflang="en" href="https://hooerlab.github.io/muse-zh-hub/en.html"><link rel="alternate" hreflang="x-default" href="https://hooerlab.github.io/muse-zh-hub/"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="HOOERLAB muse-zh-hub">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hooerlab.github.io/muse-zh-hub/banner.svg">
 <style>
@@ -70,7 +71,7 @@ h2{font-size:19px;margin:30px 0 12px;color:#fff}
 h2 span{color:#a78bfa}
 .warnbox{background:linear-gradient(120deg,rgba(190,18,60,.16),rgba(210,153,34,.1));border:1px solid #e11d48;border-radius:16px;padding:15px 17px;font-size:13.5px;color:#fda4af;line-height:2;box-shadow:0 0 20px rgba(225,29,72,.22)}
 .tri{display:flex;gap:10px;flex-wrap:wrap}
-.tri a{flex:1;min-width:150px;text-align:center;background:#0a0418;border:1px solid #4c1d95;border-radius:16px;padding:15px 6px;font-size:12.5px;color:#b7a8d9;text-decoration:none}
+.tri a,.tri>div{flex:1;min-width:150px;text-align:center;background:#0a0418;border:1px solid #4c1d95;border-radius:16px;padding:15px 6px;font-size:12.5px;color:#b7a8d9;text-decoration:none}
 .tri b{display:block;color:#fff;font-size:14px;margin:6px 0 3px}
 .tri .on{border-color:#a78bfa;box-shadow:0 0 22px rgba(167,139,250,.55);background:linear-gradient(160deg,#2a1052,#0a0418)}
 footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-height:1.9}
@@ -85,64 +86,91 @@ footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-hei
 <div class="ticker"><div id="ticker"></div></div>
 <div class="wrap">
 <div class="stats" id="stats"></div>
-<div class="cta"><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🌠 技能许愿池<small>想要什么技能来许愿</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🎨 99元技能定制<small>想要专属技能？99元/单，许愿池留言</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/daily/2026-12-30.md">📰 今日日报<small>每日验活情报</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/weekly/2026-W53.md">🏆 技能周榜<small>星数 TOP 10</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub">⭐ 点个 Star<small>支持中文活源</small></a><a href="en.html">🌐 English<small>English directory</small></a></div>
+<div class="cta"><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🌠 技能许愿池<small>想要什么技能来许愿</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🎨 99元技能定制<small>想要专属技能？99元/单，许愿池留言</small></a><a id="dailyLink" href="https://github.com/HOOERLAB/muse-zh-hub/tree/main/daily">📰 今日日报<small>每日验活情报</small></a><a id="weeklyLink" href="https://github.com/HOOERLAB/muse-zh-hub/tree/main/weekly">🏆 技能周榜<small>星数 TOP 10</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub">⭐ 点个 Star<small>支持中文活源</small></a><a href="en.html">🌐 English<small>English directory</small></a></div>
 <p style="color:#b7a8d9;font-size:13px;line-height:1.8">评级：<b>推荐</b>=人工精选值得先装 · <b>参考</b>=看需求 · <b>收录</b>=自动发现已上榜 · <b>谨慎</b>=量大质杂逐个审查 · <b>🧪已实测</b>=真装过验过（目前4个）。全平台旗舰仓：<a style="color:#a78bfa" href="https://hooerlab.github.io/ai-zh-hub/">ai-zh-hub</a> · 🇨🇳 用国产智能体（豆包/WorkBuddy/DeepSeek等12平台）去旗舰仓<a style="color:#a78bfa" href="https://hooerlab.github.io/ai-zh-hub/">国产智能体频道</a></p>
 
 <h2>🎁 <span>新手一键套装</span></h2>
-<div class="bundles"><div class="bundle"><h3>🌱 新手三件套</h3><p>刚装好 AI 助手先装这套：官方标准打底、工作流立规矩、再给它装上眼睛。</p><ul><li><a style="color:#fff" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">skills</a> — Anthropic 官方技能库，SKILL.md 标准源头，🧪已实测</li><li><a style="color:#fff" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Superpowers</a> — 需求分析/TDD/审查流程写代码，🧪已实测</li><li><a style="color:#fff" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Agent-Reach</a> — 给 Agent 装眼睛：读 X/Reddit/YouTube/小红书</li></ul><button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓ 发给你的 Muse'" data-t="请帮我逐个审查并安装这套技能（新手三件套），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么：&#10;1. skills：https://github.com/anthropics/skills（Anthropic 官方技能库，SKILL.md 标准源头，🧪已实测）&#10;2. Superpowers：https://github.com/obra/superpowers（需求分析/TDD/审查流程写代码，🧪已实测）&#10;3. Agent-Reach：https://github.com/Panniantong/Agent-Reach（给 Agent 装眼睛：读 X/Reddit/YouTube/小红书）">一键复制整套安装指令</button></div><div class="bundle"><h3>💰 赚钱三件套</h3><p>想靠 AI 搞钱先装这套：营销打法、带货口播、搜索流量一条龙。</p><ul><li><a style="color:#fff" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">marketingskills</a> — 营销技能包：转化/文案/SEO/数据分析，🧪已实测</li><li><a style="color:#fff" href="https://github.com/Frio99/muse-ugc-skills" target="_blank" rel="noopener">Muse UGC Skills</a> — AI UGC 带货口播全流程：脚本到成片</li><li><a style="color:#fff" href="https://github.com/leopard627/fire-your-seo-agency" target="_blank" rel="noopener">fire-your-seo-agency</a> — SEO/AEO/GEO 审计优化，让 AI 搜索找得到你</li></ul><button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓ 发给你的 Muse'" data-t="请帮我逐个审查并安装这套技能（赚钱三件套），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么：&#10;1. marketingskills：https://github.com/coreyhaines31/marketingskills（营销技能包：转化/文案/SEO/数据分析，🧪已实测）&#10;2. Muse UGC Skills：https://github.com/Frio99/muse-ugc-skills（AI UGC 带货口播全流程：脚本到成片）&#10;3. fire-your-seo-agency：https://github.com/leopard627/fire-your-seo-agency（SEO/AEO/GEO 审计优化，让 AI 搜索找得到你）">一键复制整套安装指令</button></div><div class="bundle"><h3>🎬 视频三件套</h3><p>做视频先装这套：提示词方法、爆款素材、成片流水线齐了。</p><ul><li><a style="color:#fff" href="https://github.com/masonmosen/muse-video-prompt-skill" target="_blank" rel="noopener">Muse Video Prompt</a> — 视频六段式提示词+长片拼接+抽帧验收，🧪已实测</li><li><a style="color:#fff" href="https://github.com/apimodels/muse-video-prompts" target="_blank" rel="noopener">Muse Video Prompts</a> — 204 条 X 上爆款视频提示词合集，挑一条改成你的题材</li><li><a style="color:#fff" href="https://github.com/sonlovinbot-team/Muse-animated-short-film" target="_blank" rel="noopener">Muse-animated-short-film</a> — AI 动画短片：从想法到 MP4，含剧本/关键帧/配音/剪辑</li></ul><button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓ 发给你的 Muse'" data-t="请帮我逐个审查并安装这套技能（视频三件套），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么：&#10;1. Muse Video Prompt：https://github.com/masonmosen/muse-video-prompt-skill（视频六段式提示词+长片拼接+抽帧验收，🧪已实测）&#10;2. Muse Video Prompts：https://github.com/apimodels/muse-video-prompts（204 条 X 上爆款视频提示词合集，挑一条改成你的题材）&#10;3. Muse-animated-short-film：https://github.com/sonlovinbot-team/Muse-animated-short-film（AI 动画短片：从想法到 MP4，含剧本/关键帧/配音/剪辑）">一键复制整套安装指令</button></div></div>
+<div class="bundles"><div class="bundle"><h3>🌱 新手三件套</h3><p>刚装好 AI 助手先装这套：官方标准打底、工作流立规矩、再给它装上眼睛。</p><ul><li><a style="color:#fff" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">skills</a> — Anthropic 官方技能库，SKILL.md 标准源头，🧪已实测</li><li><a style="color:#fff" href="https://github.com/obra/superpowers" target="_blank" rel="noopener">Superpowers</a> — 需求分析/TDD/审查流程写代码，🧪已实测</li><li><a style="color:#fff" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Agent-Reach</a> — 给 Agent 装眼睛：读 X/Reddit/YouTube/小红书</li></ul><button class="copy" onclick="copyTxt(this.dataset.t,this,'已复制 ✓ 发给你的 Muse')" data-t="请帮我逐个审查并安装这套技能（新手三件套），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么：&#10;1. skills：https://github.com/anthropics/skills（Anthropic 官方技能库，SKILL.md 标准源头，🧪已实测）&#10;2. Superpowers：https://github.com/obra/superpowers（需求分析/TDD/审查流程写代码，🧪已实测）&#10;3. Agent-Reach：https://github.com/Panniantong/Agent-Reach（给 Agent 装眼睛：读 X/Reddit/YouTube/小红书）">一键复制整套安装指令</button></div><div class="bundle"><h3>💰 赚钱三件套</h3><p>想靠 AI 搞钱先装这套：营销打法、带货口播、搜索流量一条龙。</p><ul><li><a style="color:#fff" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">marketingskills</a> — 营销技能包：转化/文案/SEO/数据分析，🧪已实测</li><li><a style="color:#fff" href="https://github.com/Frio99/muse-ugc-skills" target="_blank" rel="noopener">Muse UGC Skills</a> — AI UGC 带货口播全流程：脚本到成片</li><li><a style="color:#fff" href="https://github.com/leopard627/fire-your-seo-agency" target="_blank" rel="noopener">fire-your-seo-agency</a> — SEO/AEO/GEO 审计优化，让 AI 搜索找得到你</li></ul><button class="copy" onclick="copyTxt(this.dataset.t,this,'已复制 ✓ 发给你的 Muse')" data-t="请帮我逐个审查并安装这套技能（赚钱三件套），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么：&#10;1. marketingskills：https://github.com/coreyhaines31/marketingskills（营销技能包：转化/文案/SEO/数据分析，🧪已实测）&#10;2. Muse UGC Skills：https://github.com/Frio99/muse-ugc-skills（AI UGC 带货口播全流程：脚本到成片）&#10;3. fire-your-seo-agency：https://github.com/leopard627/fire-your-seo-agency（SEO/AEO/GEO 审计优化，让 AI 搜索找得到你）">一键复制整套安装指令</button></div><div class="bundle"><h3>🎬 视频三件套</h3><p>做视频先装这套：提示词方法、爆款素材、成片流水线齐了。</p><ul><li><a style="color:#fff" href="https://github.com/masonmosen/muse-video-prompt-skill" target="_blank" rel="noopener">Muse Video Prompt</a> — 视频六段式提示词+长片拼接+抽帧验收，🧪已实测</li><li><a style="color:#fff" href="https://github.com/apimodels/muse-video-prompts" target="_blank" rel="noopener">Muse Video Prompts</a> — 204 条 X 上爆款视频提示词合集，挑一条改成你的题材</li><li><a style="color:#fff" href="https://github.com/sonlovinbot-team/Muse-animated-short-film" target="_blank" rel="noopener">Muse-animated-short-film</a> — AI 动画短片：从想法到 MP4，含剧本/关键帧/配音/剪辑</li></ul><button class="copy" onclick="copyTxt(this.dataset.t,this,'已复制 ✓ 发给你的 Muse')" data-t="请帮我逐个审查并安装这套技能（视频三件套），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么：&#10;1. Muse Video Prompt：https://github.com/masonmosen/muse-video-prompt-skill（视频六段式提示词+长片拼接+抽帧验收，🧪已实测）&#10;2. Muse Video Prompts：https://github.com/apimodels/muse-video-prompts（204 条 X 上爆款视频提示词合集，挑一条改成你的题材）&#10;3. Muse-animated-short-film：https://github.com/sonlovinbot-team/Muse-animated-short-film（AI 动画短片：从想法到 MP4，含剧本/关键帧/配音/剪辑）">一键复制整套安装指令</button></div></div>
 <p style="color:#b7a8d9;font-size:13px;line-height:1.8">安全徽章：🛡有技能文件 / 🚫无技能文件 / ⚠带脚本（装前先审查）/ ✅无脚本 / 📜许可证 / 🗄已归档 / 🕐最近更新天数；查不到的标未知，不编造。</p>
 <input id="q" placeholder="🔍 搜索技能：视频 / 赚钱 / 搜索 / 编程…">
 <div class="cats" id="cats"></div><div class="cats" id="plats"></div><div class="cats" id="verdicts"></div><div class="cats" id="sorts"></div>
 <div class="grid" id="list"></div>
 <h2>🚫 <span>避坑名单</span></h2>
 <div class="warnbox">邀请码导流合集 — 只有 README 没有真技能，别装<br>接管网页会话工具 — 有封号风险，主力号别碰<br>卖账号卖额度 — 与本源无关，风险自担</div>
-<h2>⚡ <span>HOOERLAB 三件套</span></h2>
+<h2>⚡ <span>HOOERLAB 活源矩阵（四件套）</span></h2>
 <div class="tri">
 <a href="https://hooerlab.github.io/zemo-lab/">📱<b>zemo-lab</b>中文自签活源</a>
 <a href="https://hooerlab.github.io/local-ai-guide/">🤖<b>local-ai-guide</b>本地 AI 指南</a>
-<a class="on" href="https://github.com/HOOERLAB/muse-zh-hub">🧩<b>muse-zh-hub</b>中文技能活源</a>
+<a href="https://hooerlab.github.io/ai-zh-hub/">🧩<b>ai-zh-hub</b>AI中文技能活源旗舰仓</a>
+<div class="on">🧩<b>muse-zh-hub</b>Muse专区（本页）</div>
 </div>
-<footer>每天 08:30（UTC+8）自动验活 · 失效连续 3 天自动下架 · 投稿开 Issue · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">许愿池/99元定制</a> · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star</a></footer>
+<footer>每天 08:30（UTC+8）自动验活 · 404 连续 3 天自动下架（归档不计存活） · 投稿开 Issue · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">许愿池/99元定制</a> · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star</a></footer>
 </div>
 <script>
 let DATA=null,cat="全部",plat="全部平台",verdict="全部评级",onlyTested=false,sortMode="muse";
+
+const esc=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const safeUrl=u=>/^https:\/\/github\.com\//.test(String(u||""))?esc(u):"#";
+function setF(k,v){if(k==="cat")cat=v;else if(k==="plat")plat=v;else if(k==="verdict")verdict=v;else if(k==="sort")sortMode=v;else if(k==="dom"&&typeof dom!=="undefined")dom=v;render()}
+(function(){const p=new URLSearchParams(location.search);
+  if(p.get("cat"))cat=p.get("cat"); if(p.get("plat"))plat=p.get("plat");
+  if(p.get("verdict"))verdict=p.get("verdict"); if(p.get("sort"))sortMode=p.get("sort");
+  if(p.get("tested")==="1")onlyTested=true;
+  if(p.get("dom")&&typeof dom!=="undefined")dom=p.get("dom");
+  window.__initQ=p.get("q")||"";})();
+function syncURL(){const p=new URLSearchParams();const q=document.getElementById("q").value.trim();
+  if(q)p.set("q",q); if(cat!=="全部")p.set("cat",cat); if(plat!=="全部平台")p.set("plat",plat);
+  if(verdict!=="全部评级")p.set("verdict",verdict); if(onlyTested)p.set("tested","1");
+  if(sortMode!=="stars"&&sortMode!=="muse")p.set("sort",sortMode);
+  if(typeof dom!=="undefined"&&dom!=="全部")p.set("dom",dom);
+  history.replaceState(null,"",location.pathname+(p.toString()?"?"+p.toString():""))}
+(function(){const d=new Date(Date.now()+8*3600*1000);const iso=d.toISOString().slice(0,10);
+  const t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));
+  const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);
+  const wk=t.getUTCFullYear()+"-W"+String(1+Math.round(((t-new Date(Date.UTC(t.getUTCFullYear(),0,4)))/86400000-3+((new Date(Date.UTC(t.getUTCFullYear(),0,4)).getUTCDay()+6)%7))/7)).padStart(2,"0");
+  const dl=document.getElementById("dailyLink"),wl=document.getElementById("weeklyLink");
+  if(dl)dl.href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/daily/"+iso+".md";
+  if(wl)wl.href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/weekly/"+wk+".md";})();
 const secBadge=x=>{const s=x.security||{};const p=[];
   p.push(s.has_skill_file===true?"🛡有技能文件":s.has_skill_file===false?"🚫无技能文件":"❔技能文件未知");
   p.push(s.has_scripts===true?"⚠带脚本"+(s.script_count||""):s.has_scripts===false?"✅无脚本":"❔脚本未知");
-  p.push("📜"+(s.license||"许可证未知"));
-  if(s.archived)p.push("🗄已归档");
+  p.push("📜"+(s.license||"无许可证/未知"));
+  if(s.archived)p.push("🗄已归档·不计存活");
+  const down=[];if(s.has_skill_file===false)down.push("无技能文件");if(!s.license)down.push("无许可证");if(s.archived)down.push("已归档");if(down.length)p.push("⬇降级("+down.join("/")+")");
   if(s.updated_days!=null)p.push("🕐"+s.updated_days+"天前更新");
   return p.join(" · ")};
 const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn-t":"ref";
 fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;
-  const t=d.skills.slice(0,6).map(s=>"⚡ "+s.name.toUpperCase()+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
+  const t=d.skills.slice(0,6).map(s=>"⚡ "+esc(s.name.toUpperCase())+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
   document.getElementById("ticker").innerHTML=t+t;render()});
 function render(){
+  if(window.__initQ){document.getElementById("q").value=window.__initQ;window.__initQ=""}
   const s=DATA.skills;
   document.getElementById("stats").innerHTML=
-    `<div class="stat"><b>${DATA.total}</b> 收录技能</div><div class="stat"><b>${DATA.alive}/${DATA.total}</b> 今日存活</div><div class="stat"><b>${DATA.generated}</b> 验活日期</div>`;
+    `<div class="stat"><b>${esc(DATA.total)}</b> 收录技能</div><div class="stat"><b>${esc(DATA.alive)}/${esc(DATA.total)}</b> 今日存活</div><div class="stat"><b>${s.filter(x=>x.tested).length}</b> 🧪已实测</div><div class="stat"><b>${s.filter(x=>(x.security||{}).has_skill_file).length}</b> 🛡有技能文件</div><div class="stat"><b>${esc(DATA.generated)}</b> 验活日期(UTC+8)</div>`;
   const cats=["全部",...new Set(s.map(x=>x.cat))];
-  document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
-  const plats=["全部平台",...new Set(s.map(x=>x.platform||"全平台"))];
-  document.getElementById("plats").innerHTML=plats.map(c=>`<button class="${c===plat?'on':''}" onclick="plat='${c}';render()">${c}</button>`).join("");
+  document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" data-v="${esc(c)}" onclick="setF('cat',this.dataset.v)">${esc(c)}</button>`).join("");
+  const plats=["全部平台",...new Set(s.flatMap(x=>x.platforms||String(x.platform||"SKILL.md通用").split("/")))];
+  document.getElementById("plats").innerHTML=plats.map(c=>`<button class="${c===plat?'on':''}" data-v="${esc(c)}" onclick="setF('plat',this.dataset.v)">${esc(c)}</button>`).join("");
   const vs=["全部评级",...new Set(s.map(x=>x.verdict))];
-  document.getElementById("verdicts").innerHTML=vs.map(c=>`<button class="${c===verdict?'on':''}" onclick="verdict='${c}';render()">${c}</button>`).join("")
+  document.getElementById("verdicts").innerHTML=vs.map(c=>`<button class="${c===verdict?'on':''}" data-v="${esc(c)}" onclick="setF('verdict',this.dataset.v)">${esc(c)}</button>`).join("")
     +`<button class="${onlyTested?'on':''}" onclick="onlyTested=!onlyTested;render()">🧪 仅实测</button>`;
   const sorts=[["stars","⭐ 按星数"],["updated","🕐 最近更新"],["muse","🧩 Muse优先"]];
-  document.getElementById("sorts").innerHTML=sorts.map(([k,c])=>`<button class="${sortMode===k?'on':''}" onclick="sortMode='${k}';render()">${c}</button>`).join("");
+  document.getElementById("sorts").innerHTML=sorts.map(([k,c])=>`<button class="${sortMode===k?'on':''}" data-v="${esc(k)}" onclick="setF('sort',this.dataset.v)">${esc(c)}</button>`).join("");
   const q=document.getElementById("q").value.trim().toLowerCase();
-  let list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platform||"全平台")===plat)&&(verdict==="全部评级"||x.verdict===verdict)&&(!onlyTested||x.tested)&&(!q||(x.name+x.zh+x.cat+x.repo).toLowerCase().includes(q)));
+  let list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platforms||String(x.platform||"").split("/")).includes(plat))&&(verdict==="全部评级"||x.verdict===verdict)&&(!onlyTested||x.tested)&&(!q||q.split(/\s+/).every(t=>(x.name+" "+x.zh+" "+x.cat+" "+x.repo+" "+(x.desc||"")+" "+x.verdict+" "+(x.platform||"")+" "+(((x.domestic||{}).platforms||[]).join(" "))+" "+(((x.domestic||{}).agents||[]).join(" "))+" "+((x.security||{}).license||"")).toLowerCase().includes(t))));
   const museScore=x=>((x.repo+x.name+x.zh).toLowerCase().includes("muse")?2:0)+(x.tested?3:0)+(x.verdict==="推荐"?1:0);
   list=list.slice().sort((a,b)=>sortMode==="updated"?(b.updated||"").localeCompare(a.updated||""):sortMode==="muse"?(museScore(b)-museScore(a)||(b.stars||0)-(a.stars||0)):(b.stars||0)-(a.stars||0));
   document.getElementById("list").innerHTML=list.map((x,i)=>`
-   <div class="card"><span class="tag ${vc(x.verdict)}">${x.verdict}</span>
-   <h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>
-   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · ${x.cat} · ${x.platform||"全平台"}${x.tested?" · 🧪已实测":""} · 更新 ${x.updated||"-"}</div>
-   <p class="zh">${x.zh}</p>
-   <div class="sec">${secBadge(x)}</div>
-   <button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓ 发给你的 Muse'" data-t="${x.install.replace(/"/g,"&quot;")}">复制安装指令</button>
+   <div class="card"><span class="tag ${vc(x.verdict)}">${esc(x.verdict)}</span>
+   <h3><a href="${safeUrl(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></h3>
+   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · ${esc(x.cat)} · ${esc(x.platform||"SKILL.md通用")}${x.tested?" · 🧪已实测":""} · 更新 ${esc(x.updated||"-")}</div>
+   <p class="zh">${esc(x.zh)}</p>
+   <div class="sec">${esc(secBadge(x))}</div>
+   <button class="copy" onclick="copyTxt(this.dataset.t,this,'已复制 ✓ 发给你的 Muse')" data-t="${esc(x.install)}">复制安装指令</button>
    <div class="rank">${String(i+1).padStart(2,"0")}</div></div>`).join("")
    ||"<p style='color:#b7a8d9'>没找到，换个词试试。</p>";
+  syncURL();
 }
 document.getElementById("q").addEventListener("input",render);
 (function(){
@@ -159,4 +187,4 @@ if(ci<=line.length){el.innerHTML=buf+line.slice(0,ci);ci++;setTimeout(type,42)}
 else{buf+=line+'<br>';li++;ci=0;
 if(li>=lines.length){setTimeout(function(){buf='';li=0;type()},3800)}else setTimeout(type,420)}})();
 })();
-</script></body></html>
+</script><script>window.copyTxt=function(t,btn,label){var en=document.documentElement.lang.indexOf('en')===0;function done(){if(btn){var o=btn.textContent;btn.textContent=label||(en?'Copied \u2713':'\u5df2\u590d\u5236 \u2713');setTimeout(function(){btn.textContent=o},2000)}}function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0.01';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);if(ok)done();else showBox()}function showBox(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:auto 12px 12px 12px;z-index:9999;background:#1a0b33;border:1px solid #a78bfa;border-radius:14px;padding:12px;color:#fff';d.innerHTML='<div style="font-size:13px;margin-bottom:8px">'+(en?'Long-press the text below to select all and copy:':'\u957f\u6309\u4e0b\u9762\u6587\u5b57\u5168\u9009\u590d\u5236\uff1a')+'</div>';var ta=document.createElement('textarea');ta.value=t;ta.readOnly=true;ta.style.cssText='width:100%;height:90px;background:#0a0418;color:#fff;border:1px solid #555;border-radius:8px;padding:8px';var b=document.createElement('button');b.textContent=en?'Close':'\u5173\u95ed';b.style.cssText='margin-top:8px;padding:8px 18px;border-radius:999px;border:1px solid #a78bfa;background:#2a1052;color:#fff';b.onclick=function(){d.remove()};d.appendChild(ta);d.appendChild(b);document.body.appendChild(d);ta.focus();ta.select()}if(navigator.clipboard&&window.isSecureContext){var p=navigator.clipboard.writeText(t);if(p&&p.then){p.then(done).catch(fallback)}else done()}else fallback()};</script></body></html>

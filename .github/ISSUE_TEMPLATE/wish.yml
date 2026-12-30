@@ -1,16 +1,43 @@
-name: 🌠 技能许愿
-description: 想要什么 Muse / Agent 技能？许愿，我们帮你找或收录平替
+name: 🌠 技能许愿 / 99元定制
+description: 想要什么 Muse / Agent 技能？许愿找平替，或 99元/单定制专属技能
 title: "[许愿] "
-labels: ["wish"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **隐私提示：Issue 是公开的。** 请勿填写手机号、微信号、密码、支付信息、身份证号等隐私。
+        联系方式只填你愿意公开的（如 GitHub 用户名或公开邮箱）；定制确认细节时再私下沟通。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 🌠 许愿（帮我找现成技能/平替）
+        - 🎨 99元定制（做专属技能，99元/单）
+        - 📮 投稿收录（推荐一个好技能上榜）
+        - ❓ 其他
+    validations:
+      required: true
   - type: textarea
     id: wish
     attributes:
       label: 你想要什么技能？
-      description: 一句话说清想让 Muse 帮你做什么，越具体越好
+      description: 一句话说清想让 AI 帮你做什么，越具体越好（场景、输入、想要的输出）
       placeholder: 例如：自动把小红书评论整理成选题的技能
     validations:
       required: true
+  - type: textarea
+    id: custom_detail
+    attributes:
+      label: 99元定制细节（选定制时填）
+      description: 用在哪个平台（Muse/Claude Code/Codex/国产智能体等）、交付形态（SKILL.md/提示词/脚本）、期望时间、预算是否接受99元/单
+      placeholder: 例如：用在 WorkBuddy，要 SKILL.md，接受 99 元/单，希望一周内
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式（可选，只填愿意公开的）
+      description: Issue 公开可见，请勿填手机号/微信/密码/支付信息；可填 GitHub 用户名或公开邮箱
+      placeholder: "@your-github-username 或公开邮箱"
   - type: input
     id: link
     attributes:
