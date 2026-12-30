@@ -23,6 +23,6 @@ jobs:
         run: |
           git config user.name "hooerlab-bot"
           git config user.email "bot@hooerlab.github.io"
-          git add skills.json README.md daily/
+          https://github.com/HOOERLAB/muse-zh-hub/edit/main/.github/workflows/daily.yml
           git diff --cached --quiet || git commit -m "⚡ 每日验活 $(date -u +%F)"
           git push
