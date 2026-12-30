@@ -14,7 +14,7 @@ def api(repo):
         except Exception:
             if attempt == 2: raise
             time.sleep(4 * (attempt + 1))
-QUERIES = ["muse skill", "muse skills", "agent skills SKILL.md", "muse video prompt"]
+QUERIES = ["muse skill", "claude code skill", "openclaw skill", "codex skill", "agent skills SKILL.md", "gemini cli skill"]
 BLOCK = ["邀请码","invite code","破解","cracked","账号出售","额度出售","muse4ai","session bridge","网页会话","接管"]
 def discover(known):
     """自动发现：搜 GitHub 新技能仓库，过滤后自动收录（直接收录）。"""
@@ -82,14 +82,14 @@ def main():
         for i,s in enumerate(out))
     readme = f"""<div align="center">
 
-![Muse 中文技能活源](banner.svg)
+![AI 中文技能活源](banner.svg)
 
 [![Stars](https://img.shields.io/github/stars/HOOERLAB/muse-zh-hub?style=flat-square&color=238636)](https://github.com/HOOERLAB/muse-zh-hub)
 [![每日验活](https://img.shields.io/github/actions/workflow/status/HOOERLAB/muse-zh-hub/daily.yml?style=flat-square&label=每日验活&color=1f6feb)](https://github.com/HOOERLAB/muse-zh-hub/actions)
 ![收录](https://img.shields.io/badge/收录-{len(out)}_技能-8957e5?style=flat-square)
 ![存活](https://img.shields.io/badge/今日存活-{len(out)-dead}%2F{len(out)}-bf3989?style=flat-square)
 
-**中文用户找 Muse 技能的第一站** · 由 [HOOERLAB](https://github.com/HOOERLAB) 维护 · 今日验活 {today}
+**中文用户找 AI 技能的第一站** · 由 [HOOERLAB](https://github.com/HOOERLAB) 维护 · 今日验活 {today}
 
 ### 👉 [进入活目录](https://hooerlab.github.io/muse-zh-hub/)（搜索 / 分类 / 一键复制安装指令）
 

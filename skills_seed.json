@@ -182,5 +182,40 @@
   "zh": "自动发现收录：SkillOpt is a text-space optimizer that trains reusable natu",
   "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/microsoft/SkillOpt"
+ },
+ {
+  "repo": "anthropics/skills",
+  "cat": "官方技能库",
+  "verdict": "推荐",
+  "zh": "Anthropic 官方技能库，SKILL.md 标准源头，Claude/Muse 通用",
+  "install": "帮我安装这个技能：https://github.com/anthropics/skills"
+ },
+ {
+  "repo": "multica-ai/andrej-karpathy-skills",
+  "cat": "编程",
+  "verdict": "推荐",
+  "zh": "Karpathy 风格编程技能，24 万星现象级",
+  "install": "帮我安装这个技能：https://github.com/multica-ai/andrej-karpathy-skills"
+ },
+ {
+  "repo": "VoltAgent/awesome-openclaw-skills",
+  "cat": "合集",
+  "verdict": "参考",
+  "zh": "OpenClaw 技能精选合集，5 万星",
+  "install": "帮我安装这个技能：https://github.com/VoltAgent/awesome-openclaw-skills"
+ },
+ {
+  "repo": "VoltAgent/claude-code-skills",
+  "cat": "合集",
+  "verdict": "参考",
+  "zh": "Claude Code 技能合集，3.8 万星",
+  "install": "帮我安装这个技能：https://github.com/VoltAgent/claude-code-skills"
+ },
+ {
+  "repo": "openclaw/clawhub",
+  "cat": "官方技能库",
+  "verdict": "参考",
+  "zh": "OpenClaw 官方技能市场 ClawHub",
+  "install": "帮我安装这个技能：https://github.com/openclaw/clawhub"
  }
 ]

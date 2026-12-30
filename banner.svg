@@ -30,7 +30,7 @@
 <text text-anchor="middle" dy="17" font-size="46" filter="url(#glow)">⚡
 <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="3s" repeatCount="indefinite"/></text>
 </g>
-<text x="500" y="208" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="900" letter-spacing="3" fill="url(#title)" filter="url(#glow)">Muse 中文技能活源</text>
+<text x="500" y="208" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="58" font-weight="900" letter-spacing="3" fill="url(#title)" filter="url(#glow)">AI 中文技能活源</text>
 <text x="500" y="252" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="19" letter-spacing="7" fill="#f5c542">每天验活 · 一键安装 · 避坑指南</text>
 <g font-family="ui-monospace,Menlo,monospace" font-size="15" fill="#4ade80">
 <rect x="290" y="278" width="420" height="52" rx="10" fill="#000000" opacity=".65" stroke="#4c1d95"/>

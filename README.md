@@ -1,6 +1,6 @@
 <div align="center">
 
-![Muse 中文技能活源](banner.svg)
+![AI 中文技能活源](banner.svg)
 
 [![Stars](https://img.shields.io/github/stars/HOOERLAB/muse-zh-hub?style=flat-square&color=238636)](https://github.com/HOOERLAB/muse-zh-hub)
 [![每日验活](https://img.shields.io/github/actions/workflow/status/HOOERLAB/muse-zh-hub/daily.yml?style=flat-square&label=每日验活&color=1f6feb)](https://github.com/HOOERLAB/muse-zh-hub/actions)
