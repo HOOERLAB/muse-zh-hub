@@ -76,7 +76,7 @@ footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-hei
 <div class="wrap">
 <div class="stats" id="stats"></div>
 <input id="q" placeholder="🔍 搜索技能：视频 / 赚钱 / 搜索 / 编程…">
-<div class="cats" id="cats"></div>
+<div class="cats" id="cats"></div><div class="cats" id="plats"></div>
 <div class="grid" id="list"></div>
 <h2>🚫 <span>避坑名单</span></h2>
 <div class="warnbox">邀请码导流合集 — 只有 README 没有真技能，别装<br>接管网页会话工具 — 有封号风险，主力号别碰<br>卖账号卖额度 — 与本源无关，风险自担</div>
@@ -89,7 +89,7 @@ footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-hei
 <footer>每天 08:30（香港时间）自动验活 · 失效连续 3 天自动下架 · 投稿开 Issue</footer>
 </div>
 <script>
-let DATA=null,cat="全部";
+let DATA=null,cat="全部",plat="全部平台";
 const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn-t":"ref";
 fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;
   const t=d.skills.slice(0,6).map(s=>"⚡ "+s.name.toUpperCase()+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
@@ -100,8 +100,10 @@ function render(){
     `<div class="stat"><b>${DATA.total}</b> 收录技能</div><div class="stat"><b>${DATA.alive}/${DATA.total}</b> 今日存活</div><div class="stat"><b>${DATA.generated}</b> 验活日期</div>`;
   const cats=["全部",...new Set(s.map(x=>x.cat))];
   document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+  const plats=["全部平台",...new Set(s.map(x=>x.platform||"全平台"))];
+  document.getElementById("plats").innerHTML=plats.map(c=>`<button class="${c===plat?'on':''}" onclick="plat='${c}';render()">${c}</button>`).join("");
   const q=document.getElementById("q").value.trim().toLowerCase();
-  const list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(!q||(x.name+x.zh+x.cat).toLowerCase().includes(q)));
+  const list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platform||"全平台")===plat)&&(!q||(x.name+x.zh+x.cat).toLowerCase().includes(q)));
   document.getElementById("list").innerHTML=list.map((x,i)=>`
    <div class="card"><span class="tag ${vc(x.verdict)}">${x.verdict}</span>
    <h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>

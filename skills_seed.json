@@ -5,7 +5,8 @@
   "cat": "视频",
   "zh": "Muse内置视频六段式提示词+长片拼接+抽帧验收，阿澈实测装机",
   "verdict": "推荐",
-  "install": "把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill"
+  "install": "把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill",
+  "tested": true
  },
  {
   "repo": "Frio99/muse-ugc-skills",
@@ -53,7 +54,8 @@
   "cat": "编程",
   "zh": "34万星Agent技能框架：需求分析/TDD/审查流程写代码",
   "verdict": "推荐",
-  "install": "按这个框架的方法论帮我写代码：https://github.com/obra/superpowers"
+  "install": "按这个框架的方法论帮我写代码：https://github.com/obra/superpowers",
+  "tested": true
  },
  {
   "repo": "D4Vinci/Scrapling",
@@ -217,5 +219,26 @@
   "verdict": "参考",
   "zh": "OpenClaw 官方技能市场 ClawHub",
   "install": "帮我安装这个技能：https://github.com/openclaw/clawhub"
+ },
+ {
+  "repo": "modelcontextprotocol/servers",
+  "cat": "MCP",
+  "verdict": "推荐",
+  "zh": "MCP 官方服务器合集，9.3 万星",
+  "install": "帮我安装这个：https://github.com/modelcontextprotocol/servers"
+ },
+ {
+  "repo": "punkpeye/awesome-mcp-servers",
+  "cat": "MCP",
+  "verdict": "推荐",
+  "zh": "MCP 服务器精选大全，近 10 万星",
+  "install": "帮我安装这个：https://github.com/punkpeye/awesome-mcp-servers"
+ },
+ {
+  "repo": "f/prompts.chat",
+  "cat": "提示词",
+  "verdict": "参考",
+  "zh": "提示词大全 prompts.chat",
+  "install": "帮我安装这个：https://github.com/f/prompts.chat"
  }
 ]

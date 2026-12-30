@@ -14,7 +14,7 @@ def api(repo):
         except Exception:
             if attempt == 2: raise
             time.sleep(4 * (attempt + 1))
-QUERIES = ["muse skill", "claude code skill", "openclaw skill", "codex skill", "agent skills SKILL.md", "gemini cli skill"]
+QUERIES = ["muse skill", "claude code skill", "openclaw skill", "codex skill", "agent skills SKILL.md", "gemini cli skill", "mcp server", "awesome mcp"]
 BLOCK = ["邀请码","invite code","破解","cracked","账号出售","额度出售","muse4ai","session bridge","网页会话","接管"]
 def discover(known):
     """自动发现：搜 GitHub 新技能仓库，过滤后自动收录（直接收录）。"""
@@ -71,6 +71,11 @@ def main():
         except Exception as e:
             item.update(stars=None, updated=None, alive=False, url=f"https://github.com/{s['repo']}", desc="")
             dead += 1
+        r = s["repo"].lower()
+        item["platform"] = ("Claude Code" if "claude" in r or "anthropic" in r
+                            else "OpenClaw" if "openclaw" in r or "clawhub" in r
+                            else "MCP" if s["cat"] == "MCP" else "全平台")
+        item.setdefault("name", s["repo"].split("/")[-1])
         out.append(item)
     out.sort(key=lambda x: -(x["stars"] or 0))
     if dead > len(out) // 2:
@@ -128,6 +133,9 @@ def main():
     lines += [f"- **{x['name']}** ⭐{x['stars']:,} — {x['zh'].replace('自动发现收录：','')} {x['url']}" if x['stars'] else f"- **{x['name']}** — {x['zh']}" for x in new_today]
     lines += ["", "## 🏆 星数前五"]
     lines += [f"{i+1}. **{x['name']}** ⭐{x['stars']:,}" for i,x in enumerate(out[:5]) if x['stars']]
+    zh_authors = [x for x in out if any("一" <= c <= "鿿" for c in x["zh"]) and x["cat"] != "自动发现"][:5]
+    lines += ["", "## 🇨🇳 中文精选"]
+    lines += [f"- **{x['name']}** ⭐{x['stars']:,}" for x in zh_authors if x["stars"]]
     lines += ["", "👉 活目录 https://hooerlab.github.io/muse-zh-hub/", "",
               "## 📋 X 推广文案（复制即发）", "```",
               f"⚡ Muse 中文技能日报 {today}",
