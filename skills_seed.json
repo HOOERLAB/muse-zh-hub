@@ -1,20 +1,196 @@
 [
  {
-  "repo": "masonmosen/muse-video-prompt-skill",
-  "name": "Muse Video Prompt",
-  "cat": "视频",
-  "zh": "Muse内置视频六段式提示词+长片拼接+抽帧验收，阿澈实测装机",
+  "repo": "obra/superpowers",
+  "name": "Superpowers",
+  "cat": "编程",
+  "zh": "34万星Agent技能框架：需求分析/TDD/审查流程写代码",
   "verdict": "推荐",
-  "install": "把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill",
+  "install": "按这个框架的方法论帮我写代码：https://github.com/obra/superpowers",
   "tested": true
  },
  {
-  "repo": "Frio99/muse-ugc-skills",
-  "name": "Muse UGC Skills",
-  "cat": "赚钱",
-  "zh": "AI UGC带货口播全流程：脚本到成片，海外一条50-200美元的活",
+  "repo": "affaan-m/ECC",
+  "name": "ECC",
+  "cat": "编程",
+  "zh": "Agent性能优化系统：技能、本能、记忆、安全与研究优先开发，支持Claude Code、Codex、Cursor等",
   "verdict": "推荐",
-  "install": "装这个技能：https://github.com/Frio99/muse-ugc-skills"
+  "install": "审查并装这个技能：https://github.com/affaan-m/ECC"
+ },
+ {
+  "repo": "multica-ai/andrej-karpathy-skills",
+  "name": "andrej-karpathy-skills",
+  "cat": "编程",
+  "zh": "Karpathy 风格编程技能，24 万星现象级",
+  "verdict": "推荐",
+  "install": "帮我安装这个技能：https://github.com/multica-ai/andrej-karpathy-skills"
+ },
+ {
+  "repo": "anthropics/skills",
+  "name": "skills",
+  "cat": "官方技能库",
+  "zh": "Anthropic 官方技能库，SKILL.md 标准源头，Claude/Muse 通用",
+  "verdict": "推荐",
+  "install": "帮我安装这个技能：https://github.com/anthropics/skills"
+ },
+ {
+  "repo": "f/prompts.chat",
+  "name": "prompts.chat",
+  "cat": "提示词",
+  "zh": "提示词大全 prompts.chat",
+  "verdict": "参考",
+  "install": "帮我安装这个：https://github.com/f/prompts.chat"
+ },
+ {
+  "repo": "Graphify-Labs/graphify",
+  "name": "graphify",
+  "cat": "编程",
+  "zh": "把代码库、文档、SQL结构和PDF变成可查询知识图谱，本地解析、每条关系可解释",
+  "verdict": "推荐",
+  "install": "审查并装这个技能：https://github.com/Graphify-Labs/graphify"
+ },
+ {
+  "repo": "Panniantong/Agent-Reach",
+  "name": "Agent-Reach",
+  "cat": "搜索",
+  "zh": "给Agent装眼睛：读X/Reddit/YouTube/小红书，13万星",
+  "verdict": "推荐",
+  "install": "装这个工具让我能读X和小红书：https://github.com/Panniantong/Agent-Reach"
+ },
+ {
+  "repo": "JuliusBrussee/caveman",
+  "name": "caveman",
+  "cat": "编程",
+  "zh": "给编程Agent省token：更短的回答与工具输出，原文可恢复",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/JuliusBrussee/caveman"
+ },
+ {
+  "repo": "tt-a1i/archify",
+  "name": "archify",
+  "cat": "设计",
+  "zh": "把想法、计划或代码库做成交互图或一页答案，10种图型含架构诊断与PR讲解",
+  "verdict": "推荐",
+  "install": "审查并装这个技能：https://github.com/tt-a1i/archify"
+ },
+ {
+  "repo": "D4Vinci/Scrapling",
+  "name": "Scrapling",
+  "cat": "搜索",
+  "zh": "11万星爬取框架，动态页转干净Markdown，带MCP",
+  "verdict": "参考",
+  "install": "用这个框架帮我抓这个网页：https://github.com/D4Vinci/Scrapling"
+ },
+ {
+  "repo": "punkpeye/awesome-mcp-servers",
+  "name": "awesome-mcp-servers",
+  "cat": "MCP",
+  "zh": "MCP 服务器精选大全，近 10 万星",
+  "verdict": "推荐",
+  "install": "帮我安装这个：https://github.com/punkpeye/awesome-mcp-servers"
+ },
+ {
+  "repo": "modelcontextprotocol/servers",
+  "name": "servers",
+  "cat": "MCP",
+  "zh": "MCP 官方服务器合集，9.3 万星",
+  "verdict": "推荐",
+  "install": "帮我安装这个：https://github.com/modelcontextprotocol/servers"
+ },
+ {
+  "repo": "Nutlope/hallmark",
+  "name": "hallmark",
+  "cat": "设计",
+  "zh": "反AI流水线味的设计技能，面向Claude Code、Cursor与Codex",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/Nutlope/hallmark"
+ },
+ {
+  "repo": "coreyhaines31/marketingskills",
+  "name": "marketingskills",
+  "cat": "赚钱",
+  "zh": "营销技能包：转化优化、文案、SEO、数据分析与增长工程",
+  "verdict": "推荐",
+  "install": "审查并装这个技能：https://github.com/coreyhaines31/marketingskills"
+ },
+ {
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "name": "scientific-agent-skills",
+  "cat": "学术",
+  "zh": "把Agent变成AI科学家：177个科研技能加100多个科学数据库，覆盖生物、化学、医学与药物发现",
+  "verdict": "推荐",
+  "install": "审查并装这个技能：https://github.com/K-Dense-AI/scientific-agent-skills"
+ },
+ {
+  "repo": "Imbad0202/academic-research-skills",
+  "name": "academic-research-skills",
+  "cat": "学术",
+  "zh": "Claude Code学术研究流水线：研究→写作→审稿→修改→定稿",
+  "verdict": "推荐",
+  "install": "审查并装这个技能：https://github.com/Imbad0202/academic-research-skills"
+ },
+ {
+  "repo": "hesreallyhim/awesome-claude-code",
+  "name": "awesome-claude-code",
+  "cat": "合集",
+  "zh": "Claude Code精选资源集：技能、Agent、状态栏、开发工具与插件",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/hesreallyhim/awesome-claude-code"
+ },
+ {
+  "repo": "sickn33/agentic-awesome-skills",
+  "name": "agentic-awesome-skills",
+  "cat": "合集",
+  "zh": "4039+可复用Agent技能大合集，带本地目录与选择预览，量大、装前逐个审查",
+  "verdict": "谨慎",
+  "install": "审查并装这个技能：https://github.com/sickn33/agentic-awesome-skills"
+ },
+ {
+  "repo": "VoltAgent/awesome-openclaw-skills",
+  "name": "awesome-openclaw-skills",
+  "cat": "合集",
+  "zh": "OpenClaw 技能精选合集，5 万星",
+  "verdict": "参考",
+  "install": "帮我安装这个技能：https://github.com/VoltAgent/awesome-openclaw-skills"
+ },
+ {
+  "repo": "VoltAgent/claude-code-skills",
+  "name": "claude-code-skills",
+  "cat": "合集",
+  "zh": "Claude Code 技能合集，3.8 万星",
+  "verdict": "参考",
+  "install": "帮我安装这个技能：https://github.com/VoltAgent/claude-code-skills"
+ },
+ {
+  "repo": "microsoft/SkillOpt",
+  "name": "SkillOpt",
+  "cat": "进化",
+  "zh": "微软技能优化器：用轨迹编辑与验证门训练可复用的自然语言技能",
+  "verdict": "推荐",
+  "install": "审查并装这个技能：https://github.com/microsoft/SkillOpt"
+ },
+ {
+  "repo": "openclaw/clawhub",
+  "name": "clawhub",
+  "cat": "官方技能库",
+  "zh": "OpenClaw官方技能市场ClawHub",
+  "verdict": "参考",
+  "install": "帮我安装这个技能：https://github.com/openclaw/clawhub"
+ },
+ {
+  "repo": "zhenbai123/GPT-code-video-skills",
+  "name": "GPT-code-video-skills",
+  "cat": "视频",
+  "zh": "GPT代码生成视频技能包，多模型多语言，含视频逆向取证、提示词反推与纯代码动画",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/zhenbai123/GPT-code-video-skills"
+ },
+ {
+  "repo": "jasonbitsmith/muse-skills",
+  "name": "muse-skills",
+  "cat": "合集",
+  "zh": "300条Claude技能：每条一句话痛点加三步做法，点开就能用",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/jasonbitsmith/muse-skills"
  },
  {
   "repo": "apimodels/muse-video-prompts",
@@ -25,12 +201,61 @@
   "install": "打开这个仓库挑一条提示词改成我的题材：https://github.com/apimodels/muse-video-prompts"
  },
  {
-  "repo": "Panniantong/Agent-Reach",
-  "name": "Agent-Reach",
-  "cat": "搜索",
-  "zh": "给Agent装眼睛：读X/Reddit/YouTube/小红书，13万星",
+  "repo": "hashgraph-online/hol-guard",
+  "name": "hol-guard",
+  "cat": "安全",
+  "zh": "Agent安全防护：拦截危险工具、密钥访问、提示注入与恶意包，官方称最多省70% token",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/hashgraph-online/hol-guard"
+ },
+ {
+  "repo": "masonmosen/muse-video-prompt-skill",
+  "name": "Muse Video Prompt",
+  "cat": "视频",
+  "zh": "Muse内置视频六段式提示词+长片拼接+抽帧验收，阿澈实测装机",
   "verdict": "推荐",
-  "install": "装这个工具让我能读X和小红书：https://github.com/Panniantong/Agent-Reach"
+  "install": "把这个仓库的 SKILL.md 和 references 装进我的技能库：https://github.com/masonmosen/muse-video-prompt-skill",
+  "tested": true
+ },
+ {
+  "repo": "aicodedecode/awesome-muse-skills",
+  "name": "Awesome Muse Skills",
+  "cat": "合集",
+  "zh": "3485个技能大合集，量大但质量参差，装前逐个审查",
+  "verdict": "谨慎",
+  "install": "从这个合集里挑适合我的技能，先审查再装：https://github.com/aicodedecode/awesome-muse-skills"
+ },
+ {
+  "repo": "win4r/MuseAI-Skills",
+  "name": "MuseAI-Skills",
+  "cat": "合集",
+  "zh": "muse.ai技能与运行环境非官方存档：68个技能、工作流与连接器清单",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/win4r/MuseAI-Skills"
+ },
+ {
+  "repo": "leopard627/fire-your-seo-agency",
+  "name": "fire-your-seo-agency",
+  "cat": "赚钱",
+  "zh": "SEO/AEO/GEO审计优化技能，自动检查并优化站点在AI搜索中的可见度",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/leopard627/fire-your-seo-agency"
+ },
+ {
+  "repo": "unbrowse-ai/unbrowse",
+  "name": "unbrowse",
+  "cat": "搜索",
+  "zh": "给Agent直连互联网：搜索、阅读并操作X、Reddit、YouTube等站点，零API费",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/unbrowse-ai/unbrowse"
+ },
+ {
+  "repo": "WenyuChiou/academic-writing-skills",
+  "name": "academic-writing-skills",
+  "cat": "学术",
+  "zh": "论文稿件医生：一条命令处理docx/tex，支持Word修订痕迹安全回写，支持中英繁",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/WenyuChiou/academic-writing-skills"
  },
  {
   "repo": "Jonnyhlkw/muse-xkit",
@@ -49,196 +274,59 @@
   "install": "装这个主动学习技能：https://github.com/shuo4476-ship-it/muse-active-learning"
  },
  {
-  "repo": "obra/superpowers",
-  "name": "Superpowers",
-  "cat": "编程",
-  "zh": "34万星Agent技能框架：需求分析/TDD/审查流程写代码",
-  "verdict": "推荐",
-  "install": "按这个框架的方法论帮我写代码：https://github.com/obra/superpowers",
-  "tested": true
- },
- {
-  "repo": "D4Vinci/Scrapling",
-  "name": "Scrapling",
-  "cat": "搜索",
-  "zh": "11万星爬取框架，动态页转干净Markdown，带MCP",
-  "verdict": "参考",
-  "install": "用这个框架帮我抓这个网页：https://github.com/D4Vinci/Scrapling"
- },
- {
-  "repo": "aicodedecode/awesome-muse-skills",
-  "name": "Awesome Muse Skills",
-  "cat": "合集",
-  "zh": "3485个技能大合集，量大但质量参差，装前逐个审查",
-  "verdict": "谨慎",
-  "install": "从这个合集里挑适合我的技能，先审查再装：https://github.com/aicodedecode/awesome-muse-skills"
- },
- {
-  "repo": "zhenbai123/GPT-code-video-skills",
-  "name": "GPT-code-video-skills",
-  "cat": "自动发现",
-  "zh": "自动发现收录：GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 都适用",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/zhenbai123/GPT-code-video-skills"
- },
- {
-  "repo": "jasonbitsmith/muse-skills",
-  "name": "muse-skills",
-  "cat": "自动发现",
-  "zh": "自动发现收录：300 条 Muse 技能：每条一句话痛点 + 三步做法，点开就能用",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/jasonbitsmith/muse-skills"
- },
- {
-  "repo": "hashgraph-online/hol-guard",
-  "name": "hol-guard",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Save up to 70% on your token spend and secure your AI Agent ",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/hashgraph-online/hol-guard"
- },
- {
-  "repo": "win4r/MuseAI-Skills",
-  "name": "MuseAI-Skills",
-  "cat": "自动发现",
-  "zh": "自动发现收录：muse.ai (Muse AI) skills and runtime snapshot: 68 skills, wo",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/win4r/MuseAI-Skills"
- },
- {
-  "repo": "leopard627/fire-your-seo-agency",
-  "name": "fire-your-seo-agency",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Fire your SEO·GEO agency 🔥 A Claude Code skill that audits a",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/leopard627/fire-your-seo-agency"
- },
- {
-  "repo": "WenyuChiou/academic-writing-skills",
-  "name": "academic-writing-skills",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Evidence-locked academic writing & peer-review skills (EN/繁中",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/WenyuChiou/academic-writing-skills"
- },
- {
   "repo": "nyanshiba/muse-tan",
   "name": "muse-tan",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Selected skills from the home of Museたん, nyanshiba's partner",
+  "cat": "搜索",
+  "zh": "Muse伙伴精选技能集，含免浏览器抓取X帖子串的连接器与技能",
   "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/nyanshiba/muse-tan"
  },
  {
   "repo": "LuoJiangYong/muse-video-skill",
   "name": "muse-video-skill",
-  "cat": "自动发现",
-  "zh": "自动发现收录：AI视频虚拟剧组引擎：44标杆案例×16导演DNA（混合创作）×131电影技法×8角色（导演/编剧/摄影/美术/特效/声",
-  "verdict": "收录",
+  "cat": "视频",
+  "zh": "AI视频虚拟剧组引擎：44个案例、16种导演DNA、131种电影技法，多角色评审与剪辑交接",
+  "verdict": "参考",
   "install": "审查并装这个技能：https://github.com/LuoJiangYong/muse-video-skill"
  },
  {
   "repo": "Pluviobyte/saas-growth-agents",
   "name": "saas-growth-agents",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Hand your SaaS growth chores to an agent: new-term radar, ke",
+  "cat": "赚钱",
+  "zh": "SaaS增长Agent包：新词雷达、关键词找站、竞品外链、目录提交与社媒分析",
   "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/Pluviobyte/saas-growth-agents"
  },
  {
   "repo": "sonlovinbot-team/Muse-animated-short-film",
   "name": "Muse-animated-short-film",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Skill làm phim hoạt hình ngắn trên Muse AI — từ ý tưởng đến ",
+  "cat": "视频",
+  "zh": "Muse AI动画短片技能：从想法到MP4，含角色、剧本、关键帧、配音与剪辑",
   "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/sonlovinbot-team/Muse-animated-short-film"
  },
  {
+  "repo": "lucaisgrowing/muse-switcher",
+  "name": "muse-switcher",
+  "cat": "工具",
+  "zh": "Meta Muse桌面客户端：多账号隔离切换、额度交接、加密同步与技能/MCP管理",
+  "verdict": "参考",
+  "install": "审查并装这个技能：https://github.com/lucaisgrowing/muse-switcher"
+ },
+ {
   "repo": "x-half/voice-clone-tts",
   "name": "voice-clone-tts",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Muse skill: clone a voice from one short reference clip (Vox",
+  "cat": "语音",
+  "zh": "Muse语音克隆技能：用一小段参考音频克隆声音，需自备音频、不内置声音",
   "verdict": "收录",
   "install": "审查并装这个技能：https://github.com/x-half/voice-clone-tts"
  },
  {
-  "repo": "unbrowse-ai/unbrowse",
-  "name": "unbrowse",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Give your AI agent direct access to the entire internet. Sea",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/unbrowse-ai/unbrowse"
- },
- {
-  "repo": "lucaisgrowing/muse-switcher",
-  "name": "muse-switcher",
-  "cat": "自动发现",
-  "zh": "自动发现收录：Ultra-light native desktop client (macOS & Windows) for Meta",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/lucaisgrowing/muse-switcher"
- },
- {
-  "repo": "microsoft/SkillOpt",
-  "name": "SkillOpt",
-  "cat": "自动发现",
-  "zh": "自动发现收录：SkillOpt is a text-space optimizer that trains reusable natu",
-  "verdict": "收录",
-  "install": "审查并装这个技能：https://github.com/microsoft/SkillOpt"
- },
- {
-  "repo": "anthropics/skills",
-  "cat": "官方技能库",
+  "repo": "Frio99/muse-ugc-skills",
+  "name": "Muse UGC Skills",
+  "cat": "赚钱",
+  "zh": "AI UGC带货口播全流程：脚本到成片，海外一条50-200美元的活",
   "verdict": "推荐",
-  "zh": "Anthropic 官方技能库，SKILL.md 标准源头，Claude/Muse 通用",
-  "install": "帮我安装这个技能：https://github.com/anthropics/skills"
- },
- {
-  "repo": "multica-ai/andrej-karpathy-skills",
-  "cat": "编程",
-  "verdict": "推荐",
-  "zh": "Karpathy 风格编程技能，24 万星现象级",
-  "install": "帮我安装这个技能：https://github.com/multica-ai/andrej-karpathy-skills"
- },
- {
-  "repo": "VoltAgent/awesome-openclaw-skills",
-  "cat": "合集",
-  "verdict": "参考",
-  "zh": "OpenClaw 技能精选合集，5 万星",
-  "install": "帮我安装这个技能：https://github.com/VoltAgent/awesome-openclaw-skills"
- },
- {
-  "repo": "VoltAgent/claude-code-skills",
-  "cat": "合集",
-  "verdict": "参考",
-  "zh": "Claude Code 技能合集，3.8 万星",
-  "install": "帮我安装这个技能：https://github.com/VoltAgent/claude-code-skills"
- },
- {
-  "repo": "openclaw/clawhub",
-  "cat": "官方技能库",
-  "verdict": "参考",
-  "zh": "OpenClaw 官方技能市场 ClawHub",
-  "install": "帮我安装这个技能：https://github.com/openclaw/clawhub"
- },
- {
-  "repo": "modelcontextprotocol/servers",
-  "cat": "MCP",
-  "verdict": "推荐",
-  "zh": "MCP 官方服务器合集，9.3 万星",
-  "install": "帮我安装这个：https://github.com/modelcontextprotocol/servers"
- },
- {
-  "repo": "punkpeye/awesome-mcp-servers",
-  "cat": "MCP",
-  "verdict": "推荐",
-  "zh": "MCP 服务器精选大全，近 10 万星",
-  "install": "帮我安装这个：https://github.com/punkpeye/awesome-mcp-servers"
- },
- {
-  "repo": "f/prompts.chat",
-  "cat": "提示词",
-  "verdict": "参考",
-  "zh": "提示词大全 prompts.chat",
-  "install": "帮我安装这个：https://github.com/f/prompts.chat"
+  "install": "装这个技能：https://github.com/Frio99/muse-ugc-skills"
  }
 ]

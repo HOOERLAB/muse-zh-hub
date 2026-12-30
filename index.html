@@ -5,6 +5,10 @@
 <meta name="description" content="Muse 中文技能源：找技能、装技能、避坑，一站搞定。中文说明、星数、最近更新、一键复制安装指令。">
 <meta property="og:title" content="⚡ Muse 中文技能活源">
 <meta property="og:description" content="每天验活 · 中文说明 · 一键复制安装指令">
+<meta property="og:image" content="https://hooerlab.github.io/muse-zh-hub/banner.svg">
+<meta property="og:url" content="https://hooerlab.github.io/muse-zh-hub/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hooerlab.github.io/muse-zh-hub/banner.svg">
 <style>
 @keyframes glitch1{0%,92%,100%{transform:translate(0);opacity:0}93%{transform:translate(-3px,2px);opacity:.9}96%{transform:translate(3px,-2px);opacity:.9}}
 @keyframes glitch2{0%,90%,100%{transform:translate(0);opacity:0}91%{transform:translate(3px,-1px);opacity:.9}95%{transform:translate(-3px,1px);opacity:.9}}
@@ -34,6 +38,7 @@ body{margin:0;background:#030208;color:#e6edf3;font-family:-apple-system,"PingFa
 .ticker{overflow:hidden;background:#0a0418;border-top:1px solid #4c1d95;border-bottom:1px solid #4c1d95;padding:8px 0;white-space:nowrap}
 .ticker div{display:inline-block;animation:marquee 20s linear infinite;font-size:12.5px;color:#c4b5fd;font-weight:700}
 .wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.cta a{flex:1;min-width:120px;text-align:center;background:linear-gradient(160deg,#2a1052,#0a0418);border:1px solid #a78bfa;border-radius:14px;padding:11px 6px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}.cta a small{display:block;color:#b7a8d9;font-weight:400;margin-top:2px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
 .stat{background:linear-gradient(150deg,rgba(76,29,149,.5),#0a0418);border:1px solid #6d28d9;border-radius:14px;padding:11px 18px;box-shadow:0 0 16px rgba(139,92,246,.25)}
 .stat b{font-size:21px;color:#f5c542}
@@ -69,14 +74,17 @@ footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-hei
 <canvas id="stars"></canvas><div class="scanline"></div>
 <div class="orb"><div class="ring"></div><div class="ring2"></div><div class="bolt">⚡</div></div>
 <div class="titlewrap"><div class="title">Muse 中文技能活源</div><div class="g1">Muse 中文技能活源</div><div class="g2">Muse 中文技能活源</div></div>
-<div class="sub">每 天 验 活 · 一 键 安 装 · 避 坑 指 南</div>
+<div class="sub">Muse 专区 · Muse 可装 · 每天验活 · 一键安装</div>
 <div class="term"><span id="typed"></span><span class="cursor"></span></div>
 </div>
 <div class="ticker"><div id="ticker"></div></div>
 <div class="wrap">
 <div class="stats" id="stats"></div>
+<div class="cta"><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🌠 技能许愿池<small>想要什么技能来许愿</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">🎨 99元技能定制<small>想要专属技能？99元/单，许愿池留言</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/daily/2026-12-30.md">📰 今日日报<small>每日验活情报</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub/blob/main/weekly/2026-W53.md">🏆 技能周榜<small>星数 TOP 10</small></a><a href="https://github.com/HOOERLAB/muse-zh-hub">⭐ 点个 Star<small>支持中文活源</small></a></div>
+<p style="color:#b7a8d9;font-size:13px;line-height:1.8">评级：<b>推荐</b>=人工精选值得先装 · <b>参考</b>=看需求 · <b>收录</b>=自动发现已上榜 · <b>谨慎</b>=量大质杂逐个审查 · <b>🧪已实测</b>=真装过验过（目前2个）。全平台旗舰仓：<a style="color:#a78bfa" href="https://hooerlab.github.io/ai-zh-hub/">ai-zh-hub</a></p>
+
 <input id="q" placeholder="🔍 搜索技能：视频 / 赚钱 / 搜索 / 编程…">
-<div class="cats" id="cats"></div><div class="cats" id="plats"></div>
+<div class="cats" id="cats"></div><div class="cats" id="plats"></div><div class="cats" id="verdicts"></div><div class="cats" id="sorts"></div>
 <div class="grid" id="list"></div>
 <h2>🚫 <span>避坑名单</span></h2>
 <div class="warnbox">邀请码导流合集 — 只有 README 没有真技能，别装<br>接管网页会话工具 — 有封号风险，主力号别碰<br>卖账号卖额度 — 与本源无关，风险自担</div>
@@ -86,10 +94,10 @@ footer{color:#8b7bb8;font-size:12.5px;margin-top:34px;text-align:center;line-hei
 <a href="https://hooerlab.github.io/local-ai-guide/">🤖<b>local-ai-guide</b>本地 AI 指南</a>
 <a class="on" href="https://github.com/HOOERLAB/muse-zh-hub">🧩<b>muse-zh-hub</b>中文技能活源</a>
 </div>
-<footer>每天 08:30（香港时间）自动验活 · 失效连续 3 天自动下架 · 投稿开 Issue</footer>
+<footer>每天 08:30（香港时间）自动验活 · 失效连续 3 天自动下架 · 投稿开 Issue · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub/issues/new?template=wish.yml">许愿池/99元定制</a> · <a style="color:#a78bfa" href="https://github.com/HOOERLAB/muse-zh-hub">⭐ Star</a></footer>
 </div>
 <script>
-let DATA=null,cat="全部",plat="全部平台";
+let DATA=null,cat="全部",plat="全部平台",verdict="全部评级",onlyTested=false,sortMode="muse";
 const vc=v=>v==="推荐"?"rec":v==="谨慎"?"warn-t":"ref";
 fetch("skills.json").then(r=>r.json()).then(d=>{DATA=d;
   const t=d.skills.slice(0,6).map(s=>"⚡ "+s.name.toUpperCase()+" ⭐"+(s.stars?s.stars.toLocaleString():"-")).join(" &nbsp;&nbsp; ")+" &nbsp;&nbsp; ";
@@ -102,12 +110,19 @@ function render(){
   document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
   const plats=["全部平台",...new Set(s.map(x=>x.platform||"全平台"))];
   document.getElementById("plats").innerHTML=plats.map(c=>`<button class="${c===plat?'on':''}" onclick="plat='${c}';render()">${c}</button>`).join("");
+  const vs=["全部评级",...new Set(s.map(x=>x.verdict))];
+  document.getElementById("verdicts").innerHTML=vs.map(c=>`<button class="${c===verdict?'on':''}" onclick="verdict='${c}';render()">${c}</button>`).join("")
+    +`<button class="${onlyTested?'on':''}" onclick="onlyTested=!onlyTested;render()">🧪 仅实测</button>`;
+  const sorts=[["stars","⭐ 按星数"],["updated","🕐 最近更新"],["muse","🧩 Muse优先"]];
+  document.getElementById("sorts").innerHTML=sorts.map(([k,c])=>`<button class="${sortMode===k?'on':''}" onclick="sortMode='${k}';render()">${c}</button>`).join("");
   const q=document.getElementById("q").value.trim().toLowerCase();
-  const list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platform||"全平台")===plat)&&(!q||(x.name+x.zh+x.cat).toLowerCase().includes(q)));
+  let list=s.filter(x=>(cat==="全部"||x.cat===cat)&&(plat==="全部平台"||(x.platform||"全平台")===plat)&&(verdict==="全部评级"||x.verdict===verdict)&&(!onlyTested||x.tested)&&(!q||(x.name+x.zh+x.cat+x.repo).toLowerCase().includes(q)));
+  const museScore=x=>((x.repo+x.name+x.zh).toLowerCase().includes("muse")?2:0)+(x.tested?3:0)+(x.verdict==="推荐"?1:0);
+  list=list.slice().sort((a,b)=>sortMode==="updated"?(b.updated||"").localeCompare(a.updated||""):sortMode==="muse"?(museScore(b)-museScore(a)||(b.stars||0)-(a.stars||0)):(b.stars||0)-(a.stars||0));
   document.getElementById("list").innerHTML=list.map((x,i)=>`
    <div class="card"><span class="tag ${vc(x.verdict)}">${x.verdict}</span>
    <h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>
-   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · ${x.cat} · 更新 ${x.updated||"-"}</div>
+   <div class="meta">${x.stars!=null?"⭐ "+x.stars.toLocaleString():"❌ 失效"} · ${x.cat} · ${x.platform||"全平台"}${x.tested?" · 🧪已实测":""} · 更新 ${x.updated||"-"}</div>
    <p class="zh">${x.zh}</p>
    <button class="copy" onclick="navigator.clipboard.writeText(this.dataset.t);this.textContent='已复制 ✓ 发给你的 Muse'" data-t="${x.install.replace(/"/g,"&quot;")}">复制安装指令</button>
    <div class="rank">${String(i+1).padStart(2,"0")}</div></div>`).join("")
