@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """muse-zh-hub 每日验活：查每个技能仓库的星数/更新时间/存活，生成 skills.json + README 表格 + 日报。"""
-import json, os, time, urllib.request, datetime, pathlib
+import json, os, time, urllib.request, urllib.error, datetime, pathlib
 ROOT = pathlib.Path(__file__).parent
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 def api(repo):
@@ -11,6 +11,9 @@ def api(repo):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 429) or attempt == 2: raise
+            time.sleep(4 * (attempt + 1))
         except Exception:
             if attempt == 2: raise
             time.sleep(4 * (attempt + 1))
@@ -48,6 +51,9 @@ def normalize(s):
         s.setdefault("verdict", "收录")
     if "�" in s.get("cat",""):
         s["cat"] = "官方技能库"
+    if s["repo"] in TESTED_NOTES:
+        s["tested"] = True
+        s["tested_note"] = TESTED_NOTES[s["repo"]]
     return s
 
 BLOCK = ["邀请码","invite code","破解","cracked","账号出售","额度出售","muse4ai","session bridge","网页会话","接管"]
@@ -81,7 +87,154 @@ def discover(known):
                 return found
     return found
 
-def main(offline=False):
+
+# ---- 第二批升级：套装 / 安全徽章 / 英文README / 每日卡 / 实测扩容 ----
+HUB = "muse-zh-hub"
+ASSISTANT = "Muse"
+EN_FULL = False
+TESTED_NOTES = {
+ "obra/superpowers": "已实测：真装过验过（阿澈实测）",
+ "masonmosen/muse-video-prompt-skill": "已实测：装机并用抽帧脚本验收过（阿澈实测）",
+ "anthropics/skills": "2026-12-30实测：sparse拉取skills/成功，19个技能目录各有SKILL.md，19/19 frontmatter的name+description齐全，可按目录挑选安装",
+ "coreyhaines31/marketingskills": "2026-12-30实测：sparse拉取skills/成功，53个SKILL.md的frontmatter name+description 53/53齐全，可按需单装（如copywriting）",
+}
+BUNDLES = [('🌱 新手三件套', '刚装好 AI 助手先装这套：官方标准打底、工作流立规矩、再给它装上眼睛。', [('anthropics/skills', 'skills', 'Anthropic 官方技能库，SKILL.md 标准源头，🧪已实测'), ('obra/superpowers', 'Superpowers', '需求分析/TDD/审查流程写代码，🧪已实测'), ('Panniantong/Agent-Reach', 'Agent-Reach', '给 Agent 装眼睛：读 X/Reddit/YouTube/小红书')]), ('💰 赚钱三件套', '想靠 AI 搞钱先装这套：营销打法、带货口播、搜索流量一条龙。', [('coreyhaines31/marketingskills', 'marketingskills', '营销技能包：转化/文案/SEO/数据分析，🧪已实测'), ('Frio99/muse-ugc-skills', 'Muse UGC Skills', 'AI UGC 带货口播全流程：脚本到成片'), ('leopard627/fire-your-seo-agency', 'fire-your-seo-agency', 'SEO/AEO/GEO 审计优化，让 AI 搜索找得到你')]), ('🎬 视频三件套', '做视频先装这套：提示词方法、爆款素材、成片流水线齐了。', [('masonmosen/muse-video-prompt-skill', 'Muse Video Prompt', '视频六段式提示词+长片拼接+抽帧验收，🧪已实测'), ('apimodels/muse-video-prompts', 'Muse Video Prompts', '204 条 X 上爆款视频提示词合集，挑一条改成你的题材'), ('sonlovinbot-team/Muse-animated-short-film', 'Muse-animated-short-film', 'AI 动画短片：从想法到 MP4，含剧本/关键帧/配音/剪辑')])]
+def bundle_copy_text(title, items):
+    lines = [f"请帮我逐个审查并安装这套技能（{title.split(' ',1)[1]}），装之前先看每个仓库的 SKILL.md 和脚本，有风险先告诉我，确认安全再装，装完汇报每个装了什么："]
+    for i,(repo,name,why) in enumerate(items,1):
+        lines.append(f"{i}. {name}：https://github.com/{repo}（{why}）")
+    return "\n".join(lines)
+def bundles_md():
+    out = ["## 🎁 新手一键套装（复制整套发给你的" + ASSISTANT + "）", ""]
+    for title, intro, items in BUNDLES:
+        out += [f"### {title}", intro, ""]
+        out += [f"- **{name}**（https://github.com/{repo}）— {why}" for repo,name,why in items]
+        out += ["", "一键复制整套安装指令：", "```", bundle_copy_text_en(title, items), "```", ""]
+    return "\n".join(out)
+def api_path(path):
+    req = urllib.request.Request("https://api.github.com" + path,
+        headers={"Accept":"application/vnd.github+json","User-Agent":HUB,
+                 **({"Authorization":f"Bearer {TOKEN}"} if TOKEN else {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+def security_from_tree(repo):
+    """查仓库文件树：有无技能文件、是否带脚本。失败抛异常由调用方降级。"""
+    d = api_path(f"/repos/{repo}/git/trees/HEAD?recursive=1")
+    paths = [t["path"].lower() for t in d.get("tree", []) if t.get("type") == "blob"]
+    skill_md = sum(1 for p in paths if p == "skill.md" or p.endswith("/skill.md"))
+    scripts = sum(1 for p in paths if p.endswith((".py", ".sh", ".js")))
+    return {"has_skill_file": bool(skill_md or any(p.startswith("skills/") for p in paths)),
+            "skill_md_count": skill_md, "has_scripts": bool(scripts), "script_count": scripts,
+            "tree_truncated": bool(d.get("truncated"))}
+def sec_badge(s):
+    sec = s.get("security") or {}
+    parts = []
+    if sec.get("has_skill_file") is True: parts.append("🛡有技能文件")
+    elif sec.get("has_skill_file") is False: parts.append("🚫无技能文件")
+    else: parts.append("❔技能文件未知")
+    if sec.get("has_scripts") is True: parts.append(f"⚠带脚本{sec.get('script_count') or ''}")
+    elif sec.get("has_scripts") is False: parts.append("✅无脚本")
+    else: parts.append("❔脚本未知")
+    parts.append("📜" + (sec.get("license") or "许可证未知"))
+    if sec.get("archived"): parts.append("🗄已归档")
+    if sec.get("updated_days") is not None: parts.append(f"🕐{sec['updated_days']}天前更新")
+    return " · ".join(parts)
+PITFALLS = [
+ "邀请码导流型「技能大合集」只有README没有真技能文件的，别装。",
+ "接管网页会话型工具（如muse4ai类）有条款与封号风险，主力号别碰。",
+ "带脚本的技能装前先让AI审查脚本，尤其看它读不读密钥、往哪发请求。",
+ "无许可证的仓库默认保留全部权利，商用前先确认授权。",
+ "很久没更新又已归档的仓库，装了大概率没人修bug，优先选活跃的。",
+]
+def daily_card_svg(today, total, alive, tested_n, top):
+    import html as _h
+    rows = ""
+    for i, x in enumerate(top[:3]):
+        rows += f'<text x="80" y="{392+i*52}" font-size="30" fill="#e6edf3">{i+1}. {_h.escape(x["name"])}  ⭐{x["stars"]:,}</text>'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0a0418"/>
+<rect width="1200" height="10" fill="#a855f7"/>
+<text x="80" y="110" font-size="54" font-weight="bold" fill="#f5c542">⚡ {HUB} 技能日报</text>
+<text x="80" y="168" font-size="30" fill="#b7a8d9">{today} · 中文技能活源 · 每天验活</text>
+<text x="80" y="262" font-size="44" font-weight="bold" fill="#ffffff">收录 {total} 个 · 今日存活 {alive}/{total} · 🧪已实测 {tested_n} 个</text>
+<text x="80" y="332" font-size="28" fill="#a78bfa">🏆 星数前三</text>
+{rows}
+<text x="80" y="580" font-size="28" fill="#b7a8d9">找技能，先来中文第一家 👉 https://hooerlab.github.io/{HUB}/</text>
+</svg>'''
+
+EN_TITLES = {'🌱 新手三件套': '🌱 Starter trio', '💰 赚钱三件套': '💰 Money-making trio', '🎬 视频三件套': '🎬 Video trio'}
+EN_WHY = {'anthropics/skills': "Anthropic's official skill library, the SKILL.md standard source, 🧪tested", 'obra/superpowers': 'Requirements/TDD/review workflow for coding agents, 🧪tested', 'Panniantong/Agent-Reach': 'Give your agent eyes: read X/Reddit/YouTube/Xiaohongshu', 'coreyhaines31/marketingskills': 'Marketing skills: conversion, copywriting, SEO, analytics, 🧪tested', 'Frio99/muse-ugc-skills': 'AI UGC ad-video workflow: script to finished clip', 'leopard627/fire-your-seo-agency': 'SEO/AEO/GEO audit so AI search can find you', 'masonmosen/muse-video-prompt-skill': 'Six-part video prompts + long-form stitching + frame checks, 🧪tested', 'apimodels/muse-video-prompts': '204 viral video prompts from X, adapt one to your topic', 'sonlovinbot-team/Muse-animated-short-film': 'AI animated shorts: idea to MP4 with script/keyframes/voice/edit'}
+def bundle_copy_text_en(title, items):
+    lines = [f"Please review and install this skill bundle ({EN_TITLES.get(title,title)}) one by one. Check each repo's SKILL.md and scripts first, warn me about risks, install only when safe, and report what was installed:"]
+    for i,(repo,name,why) in enumerate(items,1):
+        lines.append(f"{i}. {name}: https://github.com/{repo} ({EN_WHY.get(repo,why)})")
+    return "\n".join(lines)
+def en_readme(today, total, alive, tested_n, out):
+    bundle_lines = []
+    for title, intro, items in BUNDLES:
+        bundle_lines.append(f"### {EN_TITLES.get(title,title)}")
+        bundle_lines += [f"- **{name}** (https://github.com/{repo}) — {EN_WHY.get(repo,why)}" for repo,name,why in items]
+        bundle_lines += ["", "Copy-paste install prompt (send to your AI assistant):", "```", bundle_copy_text_en(title, items), "```", ""]
+    bundles_en = "\n".join(bundle_lines)
+    if not EN_FULL:
+        return f"""[中文](README.md) | **English**
+
+# ⚡ {HUB} — Muse Skill Hub (Chinese)
+
+The Muse zone of HOOERLAB: installable Muse skills with Chinese descriptions, verified alive every day.
+As of {today}: **{total} skills listed, {alive}/{total} alive, {tested_n} hands-on tested (🧪)**. Live catalog: https://hooerlab.github.io/{HUB}/
+
+For all platforms (Claude Code / Codex / OpenClaw / MCP), see the flagship hub [ai-zh-hub](https://github.com/HOOERLAB/ai-zh-hub) and its [full English README](https://github.com/HOOERLAB/ai-zh-hub/blob/main/README.en.md).
+
+## 🎁 Starter bundles
+{bundles_en}
+## 🌠 Wishing pool & custom skills
+Want a skill that does not exist yet? Leave a wish in the [wishing pool](https://github.com/HOOERLAB/{HUB}/issues/new?template=wish.yml). Custom skill development: **¥99 per skill** — describe what you need in the wishing pool.
+
+## ⚡ HOOERLAB matrix
+[zemo-lab](https://github.com/HOOERLAB/zemo-lab) · [local-ai-guide](https://github.com/HOOERLAB/local-ai-guide) · [ai-zh-hub](https://github.com/HOOERLAB/ai-zh-hub) · {HUB} (this repo)
+"""
+    top_rows = "\n".join(f"| {i+1} | [{s['name']}]({s['url']}){' 🧪tested' if s.get('tested') else ''} | {s['cat']} | {'⭐'+format(s['stars'],',') if s['stars'] is not None else 'dead'} | {s['verdict']} |" for i,s in enumerate(out[:10]))
+    return f"""[中文](README.md) | **English**
+
+# ⚡ {HUB} — AI Skill Hub (Chinese, all platforms)
+
+The flagship hub by [HOOERLAB](https://github.com/HOOERLAB): agent skills for **Claude Code / Codex / OpenClaw / MCP / prompts**, with Chinese descriptions, star counts, safety badges, and one-click install prompts. Every listed repo is verified alive daily.
+As of {today}: **{total} skills listed, {alive}/{total} alive today, {tested_n} hands-on tested (🧪)**. Live catalog: https://hooerlab.github.io/{HUB}/
+Using Muse only? See the Muse zone: [muse-zh-hub](https://github.com/HOOERLAB/muse-zh-hub).
+
+## 🚀 How to install a skill
+Send the repo link to your AI assistant (Claude Code, Codex, OpenClaw, Muse, ...) and say "install this skill" — it reviews and installs it for you.
+Ratings: **推荐 (Recommended)** = hand-picked, install first · **参考 (Reference)** = depends on your needs · **收录 (Listed)** = auto-discovered, Chinese review pending · **谨慎 (Caution)** = huge mixed collections, review one by one. **🧪tested** means we actually installed/verified it ({tested_n} so far) — no fake badges.
+Safety badges: 🛡has skill file / 🚫no skill file / ⚠ships scripts (review before installing) / ✅no scripts / 📜license / 🗄archived / 🕐days since last update. Unknown means the check could not run (e.g. API rate limit) — we label it unknown instead of guessing.
+
+## 🎁 Starter bundles (copy the whole set to your AI assistant)
+{bundles_en}
+## 🏆 Top 10 by stars (auto-updated daily in the Chinese README)
+| # | Skill | Category | Stars | Rating |
+|---|---|---|---|---|
+{top_rows}
+
+Full ranked list with Chinese descriptions: [README.md](README.md) · Live catalog: https://hooerlab.github.io/{HUB}/
+
+## 🚫 Pitfalls
+- Invite-code "skill collections" with only a README and no real skill files — skip them.
+- Tools that hijack your web session (muse4ai-style) risk bans — keep them off your main account.
+- Account/credit sellers are unrelated to this hub; use at your own risk.
+
+## 🌠 Wishing pool & custom skills
+Want a skill that does not exist yet? Leave a wish in the [wishing pool](https://github.com/HOOERLAB/{HUB}/issues/new?template=wish.yml) and we will find or list an alternative. Custom skill development: **¥99 per skill** — describe your needs in the wishing pool.
+
+## ⚡ HOOERLAB matrix
+| 📱 [zemo-lab](https://github.com/HOOERLAB/zemo-lab) | 🤖 [local-ai-guide](https://github.com/HOOERLAB/local-ai-guide) | 🧩 [muse-zh-hub](https://github.com/HOOERLAB/muse-zh-hub) | 🧩 {HUB} (this repo) |
+|---|---|---|---|
+| Chinese sideloading source, verified daily | Local uncensored AI guide, updated weekly | Muse zone: Muse-installable skills | All-platform flagship hub |
+
+## 📮 Submit a skill
+Open an issue with the repo link and a one-line description. Skills that fail verification 3 days in a row are delisted automatically.
+"""
+
+def main(offline=False, discover_on=True):
     seed = json.loads((ROOT/"skills_seed.json").read_text(encoding="utf-8"))
     # 上一轮自动发现的条目存在 skills.json 里，合并回来持久化（workflow 不提交 seed 文件也能累积）
     prev = ROOT/"skills.json"
@@ -89,44 +242,93 @@ def main(offline=False):
         known0 = {x["repo"] for x in seed}
         for x in json.loads(prev.read_text(encoding="utf-8")).get("skills", []):
             if x["repo"] not in known0 and not any(b in x["repo"].lower() for b in BLOCK):
-                seed.append({k: x[k] for k in ("repo","name","cat","zh","verdict","install","tested") if k in x})
+                seed.append({k: x[k] for k in ("repo","name","cat","zh","verdict","install","tested","tested_note","security") if k in x})
     seed = [normalize(s) for s in seed]
-    new = [] if offline else discover({s["repo"] for s in seed})
+    new = [] if (offline or not discover_on) else discover({s["repo"] for s in seed})
     if new:
         seed = seed + new
         (ROOT/"skills_seed.json").write_text(json.dumps(seed, ensure_ascii=False, indent=1), encoding="utf-8")
         print("auto-discovered", len(new), [n["repo"] for n in new])
     today = datetime.date.today().isoformat()
+    prev_map = {}
+    if prev.exists():
+        prev_map = {x["repo"]: x for x in json.loads(prev.read_text(encoding="utf-8")).get("skills",[])}
     out, dead = [], 0
     for s in seed:
         item = dict(s)
+        old = prev_map.get(s["repo"], {})
+        prev_sec = dict(old.get("security") or s.get("security") or {})
+        repo_data = None
         try:
             if offline:
-                prev_map = {x["repo"]: x for x in json.loads(prev.read_text(encoding="utf-8")).get("skills",[])} if prev.exists() else {}
-                old = prev_map[s["repo"]]
                 item.update(stars=old["stars"], updated=old["updated"], alive=old["alive"], url=old["url"], desc=old.get("desc",""))
             else:
-                d = api(s["repo"])
-                item.update(stars=d["stargazers_count"], updated=d["pushed_at"][:10],
-                            alive=True, url=d["html_url"], desc=d.get("description") or "")
-        except Exception as e:
-            item.update(stars=None, updated=None, alive=False, url=f"https://github.com/{s['repo']}", desc="")
-            dead += 1
+                repo_data = api(s["repo"])
+                item.update(stars=repo_data["stargazers_count"], updated=repo_data["pushed_at"][:10],
+                            alive=True, url=repo_data["html_url"], desc=repo_data.get("description") or "")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                item.update(stars=None, updated=None, alive=False, url=f"https://github.com/{s['repo']}", desc="")
+                dead += 1
+            elif old:  # 限流等暂时失败：保留上一版数据，不误判失效
+                item.update(stars=old.get("stars"), updated=old.get("updated"), alive=old.get("alive", True),
+                            url=old.get("url", f"https://github.com/{s['repo']}"), desc=old.get("desc",""), stale=True)
+            else:
+                item.update(stars=None, updated=None, alive=False, url=f"https://github.com/{s['repo']}", desc="")
+                dead += 1
+        except Exception:
+            if old:
+                item.update(stars=old.get("stars"), updated=old.get("updated"), alive=old.get("alive", True),
+                            url=old.get("url", f"https://github.com/{s['repo']}"), desc=old.get("desc",""), stale=True)
+            else:
+                item.update(stars=None, updated=None, alive=False, url=f"https://github.com/{s['repo']}", desc="")
+                dead += 1
+        sec = {"has_skill_file": prev_sec.get("has_skill_file"), "skill_md_count": prev_sec.get("skill_md_count"),
+               "has_scripts": prev_sec.get("has_scripts"), "script_count": prev_sec.get("script_count"),
+               "license": prev_sec.get("license"), "archived": prev_sec.get("archived"),
+               "updated_days": None, "checked": prev_sec.get("checked")}
+        if repo_data is not None:
+            lic = (repo_data.get("license") or {}).get("spdx_id")
+            sec["license"] = (lic if lic and lic != "NOASSERTION" else None) or prev_sec.get("license")
+            sec["archived"] = bool(repo_data.get("archived"))
+            sec["checked"] = today
+        if item.get("updated"):
+            try:
+                sec["updated_days"] = max(0, (datetime.date.today() - datetime.date.fromisoformat(item["updated"])).days)
+            except Exception:
+                sec["updated_days"] = None
+        item["security"] = sec
         r = s["repo"].lower()
         item["platform"] = ("Claude Code" if "claude" in r or "anthropic" in r
                             else "OpenClaw" if "openclaw" in r or "clawhub" in r
                             else "MCP" if s["cat"] == "MCP" else "全平台")
         item.setdefault("name", s["repo"].split("/")[-1])
         out.append(item)
+    # 第二阶段：文件树安全检查（限流/失败时保留上一版字段，未知如实标未知，不中断）
+    if not offline:
+        tree_ok = tree_fail = 0
+        for item in out:
+            if not item.get("alive"):
+                continue
+            try:
+                item["security"].update(security_from_tree(item["repo"]))
+                item["security"]["checked"] = today
+                tree_ok += 1
+            except Exception:
+                tree_fail += 1
+        print("security tree check ok", tree_ok, "degraded(kept previous/unknown)", tree_fail)
     out.sort(key=lambda x: -(x["stars"] or 0))
     if dead > len(out) // 2:
         print("ABORT: 多数验活失败（疑似限流），保留上一版数据不覆盖"); return
     data = {"generated": today, "total": len(out), "alive": len(out)-dead, "skills": out}
     (ROOT/"skills.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",",":")), encoding="utf-8")
+    tested_n = sum(1 for s in out if s.get("tested"))
     rows = "\n".join(
-        f"| {i+1} | [{s['name']}]({s['url']}){' 🧪已实测' if s.get('tested') else ''} | {s['cat']} | {'⭐'+format(s['stars'],',') if s['stars'] is not None else '❌失效'} | {s['updated'] or '-'} | {s['verdict']} | {s['zh']} |"
+        f"| {i+1} | [{s['name']}]({s['url']}){' 🧪已实测' if s.get('tested') else ''} | {s['cat']} | {'⭐'+format(s['stars'],',') if s['stars'] is not None else '❌失效'} | {s['updated'] or '-'} | {s['verdict']} | {sec_badge(s)} | {s['zh']}{'（'+s['tested_note']+'）' if s.get('tested_note') else ''} |"
         for i,s in enumerate(out))
-    readme = f"""<div align="center">
+    readme = f"""**中文** | [English](README.en.md)
+
+<div align="center">
 
 ![Muse 中文技能活源](banner.svg)
 
@@ -145,11 +347,14 @@ def main(offline=False):
 
 ## 🚀 怎么装技能
 把下表里技能的仓库链接发给你的 Muse，说一句「装这个技能」——它自己审查、自己装好，你只管用。本仓是 Muse 专区，默认突出 Muse 相关与已实测技能；全平台技能去旗舰仓 [ai-zh-hub](https://github.com/HOOERLAB/ai-zh-hub)。
-评级：**推荐**=人工精选、值得先装 · **参考**=看需求 · **收录**=自动发现已上榜、中文评测待补 · **谨慎**=量大质杂逐个审查。带 **🧪已实测** 标记的是我们真装过验过的（目前2个），不造假。
+评级：**推荐**=人工精选、值得先装 · **参考**=看需求 · **收录**=自动发现已上榜、中文评测待补 · **谨慎**=量大质杂逐个审查。带 **🧪已实测** 标记的是我们真装过验过的（目前{tested_n}个），不造假。
+安全徽章：🛡有技能文件 / 🚫无技能文件 / ⚠带脚本（装前先审查）/ ✅无脚本 / 📜许可证 / 🗄已归档 / 🕐最近更新天数；查不到的标「未知」，不编造。
+
+{bundles_md()}
 
 ## 🏆 技能榜（按星数 · 每天自动更新）
-| # | 技能 | 分类 | 星数 | 最近更新 | 评级 | 中文说明 |
-|---|---|---|---|---|---|---|
+| # | 技能 | 分类 | 星数 | 最近更新 | 评级 | 安全徽章 | 中文说明 |
+|---|---|---|---|---|---|---|---|
 {rows}
 
 ## 🚫 避坑名单
@@ -166,25 +371,38 @@ def main(offline=False):
 发现好技能？开 Issue 附仓库链接+一句话说明，验活通过就收录。失效的技能连续 3 天验活不过自动下架。
 """
     (ROOT/"README.md").write_text(readme, encoding="utf-8")
+    (ROOT/"README.en.md").write_text(en_readme(today, len(out), len(out)-dead, tested_n, out), encoding="utf-8")
     (ROOT/"daily").mkdir(exist_ok=True)
     (ROOT/"daily"/f"{today}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-    # 每日情报日报（可直接复制发 X）
-    new_today = [x for x in out if x["repo"] in {n["repo"] for n in new}] or out[-5:]
-    lines = [f"# ⚡ Muse 中文技能日报 · {today}", "",
-             f"收录 {len(out)} 个技能 · 今日存活 {len(out)-dead}/{len(out)}", "",
-             "## 🆕 最新收录"]
+    # 每日情报日报（可直接复制发 X）+ SVG 数据卡
+    pitfall = PITFALLS[datetime.date.today().timetuple().tm_yday % len(PITFALLS)]
+    if new:
+        new_today = [x for x in out if x["repo"] in {n["repo"] for n in new}]
+        new_label = "🆕 今日新增收录"
+        new_x = f"今日新增 {len(new_today)} 个：" + "、".join(x["name"] for x in new_today[:3])
+    else:
+        new_today = sorted(out, key=lambda x: x.get("updated") or "", reverse=True)[:5]
+        new_label = "🆕 近期更新（今日无新增收录）"
+        new_x = "今日无新增收录，存量技能继续每天验活。"
+    lines = [f"# ⚡ {'Muse' if HUB=='muse-zh-hub' else 'AI'} 中文技能日报 · {today}", "",
+             f"收录 {len(out)} 个技能 · 今日存活 {len(out)-dead}/{len(out)} · 🧪已实测 {tested_n} 个", "",
+             f"![今日数据卡](card.svg)", "", f"## {new_label}"]
     lines += [f"- **{x['name']}** ⭐{x['stars']:,} — {x['zh']} {x['url']}" if x['stars'] else f"- **{x['name']}** — {x['zh']}" for x in new_today]
     lines += ["", "## 🏆 星数前五"]
     lines += [f"{i+1}. **{x['name']}** ⭐{x['stars']:,}" for i,x in enumerate(out[:5]) if x['stars']]
     zh_authors = [x for x in out if x.get("tested") or x["verdict"]=="推荐"][:5]
     lines += ["", "## 🇨🇳 中文精选"]
     lines += [f"- **{x['name']}** ⭐{x['stars']:,}" for x in zh_authors if x["stars"]]
-    lines += ["", "👉 活目录 https://hooerlab.github.io/muse-zh-hub/", "",
-              "## 📋 X 推广文案（复制即发）", "```",
-              f"⚡ Muse 中文技能日报 {today}",
-              f"已收录 {len(out)} 个技能，今日存活 {len(out)-dead}/{len(out)}，新技能自动发现中。",
-              "找技能，先来中文第一家 👉 https://hooerlab.github.io/muse-zh-hub/", "```"]
+    lines += ["", f"## 🚫 今日避坑提示", pitfall, "",
+              f"👉 活目录 https://hooerlab.github.io/{HUB}/", "",
+              "## 📋 X 短帖文案（复制即发，配图用同目录 card.svg）", "```",
+              f"⚡ {'Muse' if HUB=='muse-zh-hub' else 'AI'} 中文技能日报 {today}",
+              f"已收录 {len(out)} 个技能，今日验活存活 {len(out)-dead}/{len(out)}，🧪已实测 {tested_n} 个。",
+              new_x,
+              f"🚫 避坑：{pitfall}",
+              f"找技能，先来中文第一家 👉 https://hooerlab.github.io/{HUB}/", "```"]
     (ROOT/"daily"/f"{today}.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT/"daily"/"card.svg").write_text(daily_card_svg(today, len(out), len(out)-dead, tested_n, out), encoding="utf-8")
     # 周榜（周日生成，也可手动跑）
     import datetime as _dt
     if _dt.date.today().weekday() == 6 or os.environ.get("FORCE_WEEKLY"):
@@ -198,4 +416,4 @@ def main(offline=False):
         (ROOT/"weekly"/f"{wk}.md").write_text("\n".join(wl), encoding="utf-8")
     print(today, len(out), "alive", len(out)-dead)
 if __name__ == "__main__":
-    import sys; main(offline="--offline" in sys.argv)
+    import sys; main(offline="--offline" in sys.argv, discover_on="--no-discover" not in sys.argv)

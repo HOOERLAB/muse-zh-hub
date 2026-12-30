@@ -30,7 +30,9 @@
   "cat": "官方技能库",
   "zh": "Anthropic 官方技能库，SKILL.md 标准源头，Claude/Muse 通用",
   "verdict": "推荐",
-  "install": "帮我安装这个技能：https://github.com/anthropics/skills"
+  "install": "帮我安装这个技能：https://github.com/anthropics/skills",
+  "tested": true,
+  "tested_note": "2026-12-30实测：sparse拉取skills/成功，19个技能目录各有SKILL.md，19/19 frontmatter的name+description齐全，可按目录挑选安装"
  },
  {
   "repo": "f/prompts.chat",
@@ -110,7 +112,9 @@
   "cat": "赚钱",
   "zh": "营销技能包：转化优化、文案、SEO、数据分析与增长工程",
   "verdict": "推荐",
-  "install": "审查并装这个技能：https://github.com/coreyhaines31/marketingskills"
+  "install": "审查并装这个技能：https://github.com/coreyhaines31/marketingskills",
+  "tested": true,
+  "tested_note": "2026-12-30实测：sparse拉取skills/成功，53个SKILL.md的frontmatter name+description 53/53齐全，可按需单装（如copywriting）"
  },
  {
   "repo": "K-Dense-AI/scientific-agent-skills",
