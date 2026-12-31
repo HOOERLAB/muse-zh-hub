@@ -1,0 +1,62 @@
+{
+ "generated": "2026-12-31",
+ "generated_tz": "UTC+8",
+ "total": 41,
+ "alive": 41,
+ "tested": 4,
+ "zh_pending": 0,
+ "top10": [
+  {
+   "repo": "obra/superpowers",
+   "name": "Superpowers",
+   "stars": 346298
+  },
+  {
+   "repo": "affaan-m/ECC",
+   "name": "ECC",
+   "stars": 332372
+  },
+  {
+   "repo": "multica-ai/andrej-karpathy-skills",
+   "name": "andrej-karpathy-skills",
+   "stars": 244197
+  },
+  {
+   "repo": "anthropics/skills",
+   "name": "skills",
+   "stars": 213860
+  },
+  {
+   "repo": "f/prompts.chat",
+   "name": "prompts.chat",
+   "stars": 181867
+  },
+  {
+   "repo": "Graphify-Labs/graphify",
+   "name": "graphify",
+   "stars": 167283
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "name": "Agent-Reach",
+   "stars": 131434
+  },
+  {
+   "repo": "JuliusBrussee/caveman",
+   "name": "caveman",
+   "stars": 129656
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "name": "archify",
+   "stars": 116058
+  },
+  {
+   "repo": "D4Vinci/Scrapling",
+   "name": "Scrapling",
+   "stars": 111168
+  }
+ ],
+ "new": [],
+ "delisted": []
+}
