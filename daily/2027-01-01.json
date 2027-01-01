@@ -1,0 +1,64 @@
+{
+ "generated": "2027-01-01",
+ "generated_tz": "UTC+8",
+ "total": 42,
+ "alive": 42,
+ "tested": 4,
+ "zh_pending": 1,
+ "top10": [
+  {
+   "repo": "obra/superpowers",
+   "name": "Superpowers",
+   "stars": 346661
+  },
+  {
+   "repo": "affaan-m/ECC",
+   "name": "ECC",
+   "stars": 332813
+  },
+  {
+   "repo": "multica-ai/andrej-karpathy-skills",
+   "name": "andrej-karpathy-skills",
+   "stars": 244350
+  },
+  {
+   "repo": "anthropics/skills",
+   "name": "skills",
+   "stars": 214113
+  },
+  {
+   "repo": "f/prompts.chat",
+   "name": "prompts.chat",
+   "stars": 181904
+  },
+  {
+   "repo": "Graphify-Labs/graphify",
+   "name": "graphify",
+   "stars": 167676
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "name": "Agent-Reach",
+   "stars": 131876
+  },
+  {
+   "repo": "JuliusBrussee/caveman",
+   "name": "caveman",
+   "stars": 129792
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "name": "archify",
+   "stars": 116407
+  },
+  {
+   "repo": "D4Vinci/Scrapling",
+   "name": "Scrapling",
+   "stars": 111239
+  }
+ ],
+ "new": [
+  "Jasper1277/muse-video-replica"
+ ],
+ "delisted": []
+}
